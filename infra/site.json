@@ -38,5 +38,9 @@
     ],
     "ownerId": 152415604,
     "repoId": 1403145090
+  },
+  "email": {
+    "mode": "managed",
+    "sendingDomain": "mail.anth.us"
   }
 }
