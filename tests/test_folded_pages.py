@@ -88,15 +88,6 @@ class ProjectedFoldedPages(unittest.TestCase):
         self.assertIn("Venue Driver", engagement)
         self.assertIn("Call Criteria", engagement)
 
-    def test_every_url_shape_of_every_folded_slug_is_in_the_redirect_store(self):
-        redirects = self.projection.redirects
-        for slug in FOLDED_INTO:
-            for shape in (f"/articles/{slug}/", f"/blog/{slug}/", f"/solutions/{slug}/", f"/{slug}/"):
-                for source in (shape, shape + "index.html"):
-                    self.assertEqual(redirects.get(source), TARGET, source)
-        for source in ("/articles/Paytronix/", "/solutions/Paytronix/", "/blog/Paytronix/index.html"):
-            self.assertEqual(redirects[source], TARGET, source)
-
     def test_body_links_to_folded_items_point_at_venue_driver(self):
         anchors = support.anchors(self.projection.main("/articles/call-criteria/"))
         self.assertEqual(anchors.count(TARGET), 3)  # the guide itself, ticket-driver and Paytronix
@@ -104,11 +95,6 @@ class ProjectedFoldedPages(unittest.TestCase):
             self.assertNotIn("ticket-driver", href)
             self.assertNotIn("Paytronix", href)
         self.assertIn("/articles/plain-article/", anchors)  # an ordinary article is rewritten to its page, not folded
-
-    def test_redirects_exist_for_folded_items_that_are_not_in_the_corpus_at_all(self):
-        self.assertEqual(self.projection.redirects["/blog/vault/"], TARGET)
-        self.assertEqual(self.projection.redirects["/solutions/ticketing-analysis/"], TARGET)
-
 
 class FoldedRedirectsWithoutNodesTest(unittest.TestCase):
     """Unpublished folded items have no node, yet their old URLs must still redirect."""

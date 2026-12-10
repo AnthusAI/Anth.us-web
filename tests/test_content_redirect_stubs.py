@@ -49,19 +49,5 @@ class ContentRedirectStubs(unittest.TestCase):
         self.assertEqual(set(site_urls.blog_names), {"inspected-by-pudicus"})
 
 
-class ProjectedContentRedirectStubs(unittest.TestCase):
-    """The committed stubs of web/content-redirects reach the redirect store of a projection."""
-
-    def test_the_stub_of_a_published_article_redirects_to_its_page(self):
-        redirects = support.project_fixture().redirects
-        self.assertEqual(redirects["/blog/inspected-by-sticker/"], "/articles/inspected-by-pudicus/")
-        self.assertEqual(redirects["/blog/inspected-by-sticker/index.html"], "/articles/inspected-by-pudicus/")
-
-    def test_a_stub_whose_article_is_not_in_the_corpus_redirects_nowhere(self):
-        redirects = support.project_fixture().redirects
-        self.assertEqual(redirects["/blog/pudicus/"], "/articles/inspected-by-pudicus/")
-        self.assertNotIn("/blog/an-agent-skill-for-not-sounding-like-ai/", redirects)  # its article is not in the corpus
-
-
 if __name__ == "__main__":
     unittest.main()

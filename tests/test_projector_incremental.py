@@ -7,7 +7,7 @@ equal a fresh ``project_all`` of the same corpus (pages, redirects), write only 
 drift for ``reconcile``.
 
 By default the corpus is the synthetic fixture (tests/fixtures/content). Set ``ANTHUS_PROJECTOR_EXPORT`` to a directory
-of published ``.md`` files (a ``papyrus ops content export-published`` directory) to run on a slice of it instead; its
+of published ``.md`` files (a ``papyrus system content export-published`` directory) to run on a slice of it instead; its
 images are measured from the files of the export. ``ANTHUS_PROJECTOR_SEEDS`` (default ``1,2``) and
 ``ANTHUS_PROJECTOR_STEPS`` (default ``14``) size the run; ``ANTHUS_PROJECTOR_VERBOSE=1`` prints each step.
 """

@@ -43,11 +43,10 @@ def project(static_directory: Path, snapshot: Path | None):
         source=DirectoryContentSource(support.FIXTURE_CONTENT),
         projector=projector,
         writer=LocalDirectoryWriter(out),
-        redirect_store=support.MemoryRedirectStore(),
     )
     report = project_all(context)
     assert report.ok, report.errors
-    return support.Projection(out=out, redirects=dict(context.redirect_store.mapping), report=report)
+    return support.Projection(out=out, report=report)
 
 
 def static_directory_without_the_opt_in() -> Path:
@@ -85,7 +84,7 @@ class NewsroomSection(unittest.TestCase):
         self.assertEqual(re.findall(r'class="home-page-references" data-select="(\w+)"', main), ["recent", "confident", "recommended"])
         self.assertIn("mini-grid", main)
         self.assertIn("Fixture source number 8", main)
-        self.assertIn("% confidence", main)
+        self.assertRegex(main, r"\d+%<span class=\"home-page-visually-hidden\"> confidence</span>")
         self.assertIn("Recommended by Cyclotron, not yet accepted", main)
 
     def test_the_story_blocks_show_articles_never_posts(self):

@@ -22,7 +22,7 @@ ships. This file is the map, the recipes and the rules. Paths starting `~/` are 
 
 ## Hard rules
 
-1. **Never run `papyrus ops content project --reconcile` without the deployed plugin list, and never use
+1. **Never run `papyrus --auth iam system pages project --reconcile` without the deployed plugin list, and never use
    `--allow-deletions`.** A reconcile deletes pages the projector owns and nothing expects; the plugin list is how it tells a
    plugin's pages from orphans. Run a dry run first (`--reconcile --dry-run`), fix the configuration if it reports deletions
    you did not intend, and ask Ryan before any deletion. See "Re-project safely".
@@ -73,7 +73,7 @@ Each part is described for how it applies to anth.us; the engine docs are the au
 | Shared relevance Cyclotron | One standing Cyclotron decides include or exclude per publication; output `anth-us-relevance`. Doctrine in `corpora/papyrus-publication-doctrine.yml` mirrors the production records | [steering-and-relevance](https://github.com/AnthusAI/Papyrus/blob/main/docs/steering-and-relevance.md), [cyclotron-priming](https://github.com/AnthusAI/Papyrus/blob/main/docs/cyclotron-priming.md) |
 | Procedure runner and Tactus procedures | The engine runs a site's published Tactus procedures in the cloud. **This repository registers none.** | [procedure-runner](https://github.com/AnthusAI/Papyrus/blob/main/docs/procedure-runner.md), [newsroom-procedures-runbook](https://github.com/AnthusAI/Papyrus/blob/main/docs/newsroom-procedures-runbook.md) |
 | Knowledge run (cloud and local) | **Not configured for anth.us.** The corpus section list is `corpora/anth-us-newsroom-sections.yml` | [knowledge-workstation-run](https://github.com/AnthusAI/Papyrus/blob/main/docs/knowledge-workstation-run.md), [knowledge-cloud-run](https://github.com/AnthusAI/Papyrus/blob/main/docs/knowledge-cloud-run.md) |
-| Automations | The `Automation` record model exists in every site's API; none are defined for anth.us. Papyrus 5.35.0 ships the `papyrus automations` command | [automations](https://github.com/AnthusAI/Papyrus/blob/main/docs/automations.md) |
+| Automations | The `Automation` record model exists in every site's API; none are defined for anth.us. `papyrus procedures apply-definitions` applies agent definitions, and the deploy runs it | [automations](https://github.com/AnthusAI/Papyrus/blob/main/docs/automations.md) |
 | Review requests and the Notification Center | **Planned, not built.** Papyrus stories "Human review points" and "CMS console Notification Center" are open on its board | (no doc yet; Papyrus board) |
 | GA4 and consent | Built and live. See "GA4 and consent" below | [site-hosting, "Analytics"](https://github.com/AnthusAI/Papyrus/blob/main/docs/site-hosting.md#analytics-google-analytics-4) |
 | Engage form | `web/inquiry-config.json` is its only configuration: endpoint, notice version `contact-v1`, approved notice text, and a fallback address. It is bundled with `web/` into the projector Lambda; Next build variables do not configure it | [public-forms](https://github.com/AnthusAI/Papyrus/blob/main/docs/public-forms.md) |
@@ -110,9 +110,9 @@ save answered `live: false`, or the `DeployRenderDrift` alarm fired):
 
 1. Get the deployed backend's `amplify_outputs.json` and set `PAPYRUS_SITE_ROOT` (or `--amplify-outputs PATH`) to it, so the
    plugin list is the deployed one (anth.us's is empty). Without it a non-dry-run reconcile refuses.
-2. `papyrus ops content project --reconcile --dry-run --static-dir web --bucket <site bucket>` (credentials for
+2. `papyrus --auth iam system pages project --reconcile --dry-run --static-dir web --bucket <site bucket>` (credentials for
    `papyrus-production`; exits 1 on drift, writes nothing, takes no lease).
-3. Only if the report is what you expect, `papyrus ops content project --reconcile --static-dir web --bucket <site bucket>`
+3. Only if the report is what you expect, `papyrus --auth iam system pages project --reconcile --static-dir web --bucket <site bucket>`
    from a clean, up-to-date checkout of `main`. A stale `web/` makes the projector look like it no longer places a section; the
    deletion guard then refuses and exits 2. Fix the checkout; do not pass `--allow-deletions`. (The guard and that flag are in the 5.35.0 pin; still dry-run first.)
 4. `project --all` re-renders everything and deletes nothing; use it after a deploy that failed to render. Pages written
@@ -121,7 +121,7 @@ save answered `live: false`, or the `DeployRenderDrift` alarm fired):
 Not run here: these need credentials and a real backend. The dry-run refusal without `amplify_outputs.json` was confirmed
 locally (`Missing amplify_outputs.json`).
 
-**Render locally without touching AWS state:** `papyrus ops content project --all --out DIR --static-dir web` (writes no
+**Render locally without touching AWS state:** `papyrus --auth iam system pages project --all --out DIR --static-dir web` (writes no
 live data, takes no lease), or `bin/project_export_locally.py` (README).
 
 **Register a site procedure** (none exist today). Put the Tactus file in a `procedures/` folder, then
@@ -129,7 +129,7 @@ live data, takes no lease), or `bin/project_export_locally.py` (README).
 [procedure-runner](https://github.com/AnthusAI/Papyrus/blob/main/docs/procedure-runner.md). The router starts procedures from
 `procedureTriggers` in its configuration, which is Papyrus-owned.
 
-**Create an automation.** Uses `papyrus automations` (in the 5.35.0 pin); the command
+**Create an automation.** Put an agent definition in `papyrus-site-agents/`; the deploy applies it (`papyrus procedures apply-definitions`). The definition
 shape is in [automations](https://github.com/AnthusAI/Papyrus/blob/main/docs/automations.md). The record starts nothing by itself.
 
 **Start a new Papyrus site.** Use this repository as the model: `infra/site.json`, `papyrus.config.ts`, `web/projection.json`,

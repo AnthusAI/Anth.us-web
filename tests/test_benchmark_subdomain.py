@@ -25,22 +25,16 @@ def test_every_biased_decisions_path_redirects_to_the_same_path_on_the_subdomain
     assert all(rule["status"] == "301" for rule in rules_by_source.values())
 
 
-def test_the_projection_redirects_the_two_exact_paths_and_the_pattern_covers_the_rest():
-    redirects = support.project_fixture().redirects
-    assert redirects["/biased-decisions"] == f"{SUBDOMAIN}/"
-    assert redirects["/biased-decisions/"] == f"{SUBDOMAIN}/"
+def test_the_pattern_rule_sends_every_old_path_to_the_subdomain():
+    # Papyrus 6 keeps no store of exact redirects (PPY-461dbb); only the configured pattern rules route old paths.
     raw = json.loads((REPOSITORY_ROOT / "web" / "projection.json").read_text(encoding="utf-8"))["redirects"]["patterns"]
-    rules = [rule_from_mapping(entry) for entry in raw]
-    rule = next(rule for rule in rules if "biased-decisions" in rule.pattern)
+    rule = next(rule for rule in (rule_from_mapping(entry) for entry in raw) if "biased-decisions" in rule.pattern)
     assert rule.status == 301
     assert rule.apply("/biased-decisions") == f"{SUBDOMAIN}/"
     assert rule.apply("/biased-decisions/") == f"{SUBDOMAIN}/"
     assert rule.apply("/biased-decisions/results/2026") == f"{SUBDOMAIN}/results/2026"
-    assert rule.apply("/biased-decisionsx") is None  # only the path itself and what is below it
+    assert rule.apply("/biased-decisionsx") is None
 
 
-def test_the_old_path_is_never_a_page_of_this_site_so_the_redirect_cannot_hide_one():
-    projection = support.project_fixture()
-    assert not any(key.startswith("biased-decisions") for key in projection.files)
-    assert not any("<" in source or "<" in target for source, target in projection.redirects.items())
-
+def test_no_page_of_this_site_lives_under_the_old_path():
+    assert not any(key.startswith("biased-decisions") for key in support.project_fixture().files)

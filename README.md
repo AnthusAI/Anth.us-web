@@ -45,7 +45,7 @@ npx tsc --noEmit                          # typecheck
 npm run build                             # papyrus-app sync && next build (the newsroom app; works with the stub)
 
 python3 -m venv ~/.venvs/anthus-web && . ~/.venvs/anthus-web/bin/activate     # keep the venv outside the repo
-pip install "papyrus-newsroom[markus]==5.167.0" pytest
+pip install "papyrus-newsroom[markus]==6.6.2" pytest
 python -m pytest -q tests --ignore=tests/test_projector_incremental.py        # what CI runs
 node --test tests/*.test.mjs tests/edge/*.test.mjs                            # browser scripts and the edge functions
 ```
@@ -53,7 +53,7 @@ node --test tests/*.test.mjs tests/edge/*.test.mjs                            # 
 The full suite, including `tests/test_projector_incremental.py`, needs the Papyrus source tree at the pinned tag:
 
 ```bash
-git clone --branch v5.167.0 https://github.com/AnthusAI/Papyrus ../Papyrus      # or any checkout of that tag
+git clone --branch v6.6.2 https://github.com/AnthusAI/Papyrus ../Papyrus      # or any checkout of that tag
 PYTHONPATH=../Papyrus/src:../Papyrus python -m pytest -q tests
 ```
 
@@ -61,7 +61,7 @@ Local preview of the real site needs read access to the CMS: export the publishe
 repository's `web/`, and serve the result.
 
 ```bash
-papyrus ops content export-published --out EXPORT     # AWS credentials for papyrus-production, PAPYRUS_GRAPHQL_AUTH=iam
+papyrus --auth iam system content export-published --out EXPORT     # AWS credentials for papyrus-production, PAPYRUS_GRAPHQL_AUTH=iam
 export PAPYRUS_ROOT=../Papyrus PAPYRUS_SITE_BUCKET=<site bucket>
 PYTHONPATH=$PAPYRUS_ROOT/src:$PAPYRUS_ROOT python3 bin/project_export_locally.py EXPORT OUT --redirects-json R.json
 python3 bin/dev-server.py OUT --port 8080
