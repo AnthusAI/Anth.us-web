@@ -45,48 +45,9 @@ class ProjectedRedirects(unittest.TestCase):
     def setUpClass(cls):
         cls.projection = support.project_fixture()
 
-    def test_a_redirect_never_hides_a_page_of_the_projection(self):
-        pages = set()
-        for key in self.projection.files:
-            if key.endswith("index.html"):
-                pages.add("/" + key[: -len("index.html")])
-                pages.add("/" + key)
-        pages.add("/404.html")
-        self.assertEqual(pages & set(self.projection.redirects), set())
-
-    def test_the_store_holds_only_exact_301_sources(self):
-        for source, target in self.projection.redirects.items():
-            self.assertTrue(source.startswith("/"), source)
-            self.assertNotIn("<", source)
-            self.assertNotIn("<", target)
-            self.assertNotEqual(target, "/404.html")
-
     def test_the_legacy_snapshot_keeps_the_catch_all_last(self):
         legacy = json.loads((WEB / "legacy-redirect-rules.json").read_text(encoding="utf-8"))
         self.assertEqual(legacy[-1], rule("/<*>", "/404.html", "404-200"))
-
-    def test_the_old_listing_tag_and_share_image_urls_are_redirected(self):
-        redirects = self.projection.redirects
-        self.assertEqual(redirects["/blog/"], "/articles/")
-        self.assertEqual(redirects["/blog/index.html"], "/articles/")
-        self.assertEqual(redirects["/blog/page/1/"], "/articles/")
-        for tag in ("solutions", "decision-models", "research", "reading", "posts"):
-            self.assertEqual(redirects[f"/blog/{tag}/"], f"/tags/{tag}/", tag)
-            self.assertEqual(redirects[f"/blog/{tag}/index.html"], f"/tags/{tag}/", tag)
-        shared = {s: t for s, t in redirects.items() if s.startswith("/static/")}
-        self.assertTrue(shared)
-        self.assertTrue(all(t.startswith("/assets/") for t in shared.values()), shared)
-
-    def test_generic_blog_urls_are_the_pattern_rules_not_the_store(self):
-        raw = json.loads((WEB / "projection.json").read_text(encoding="utf-8"))["redirects"]["patterns"]
-        self.assertIn("^/blog/([^/]+)/$", [entry["pattern"] for entry in raw])
-        self.assertNotIn("/blog/plain-article/", self.projection.redirects)  # covered by /blog/<slug>/
-        self.assertNotIn("/blog/venue-driver/", self.projection.redirects)
-
-    def test_renamed_pages_redirect_to_their_new_names(self):
-        for old, new in anthus_urls.RENAMED_PAGE_REDIRECTS:
-            if old in self.projection.redirects:
-                self.assertEqual(self.projection.redirects[old], new)
 
 
 class CommittedStaticFiles(unittest.TestCase):

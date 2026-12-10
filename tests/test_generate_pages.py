@@ -96,7 +96,6 @@ class FixedPageSet(unittest.TestCase):
     def test_a_projection_is_deterministic(self):
         again = support.project_directory(support.FIXTURE_CONTENT)
         self.assertEqual(again.files, self.projection.files)
-        self.assertEqual(again.redirects, self.projection.redirects)
         self.assertEqual(support.project_directory(empty_corpus()).files, self.empty.files)
 
     def test_no_articles_register_no_article_metadata(self):

@@ -57,13 +57,6 @@ class ProjectedExternalSolutionSites(unittest.TestCase):
             self.assertNotIn(f"/platform/{slug}/", sitemap)
         self.assertIn("/platform/biblicus/", sitemap)
 
-    def test_the_redirect_store_sends_each_old_page_to_its_site(self):
-        for slug, site in EXTERNAL_SITES.items():
-            self.assertEqual(self.projection.redirects[f"/platform/{slug}/"], site, slug)
-            self.assertEqual(self.projection.redirects[f"/platform/{slug}/index.html"], site, slug)
-        self.assertNotIn("/platform/biblicus/", self.projection.redirects)
-        self.assertNotIn("/<*>", self.projection.redirects)  # the catch-all 404 belongs to the edge function
-
     def test_links_to_the_old_pages_point_at_the_site_in_a_projected_article(self):
         anchors = support.anchors(self.projection.main("/articles/call-criteria/"))
         self.assertIn(EXTERNAL_SITES["primus"] + "/", anchors)

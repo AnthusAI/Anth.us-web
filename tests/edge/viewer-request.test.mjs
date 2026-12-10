@@ -17,9 +17,9 @@ async function outcome(uri) {
   return { rewritten: result.uri };
 }
 
-test("an exact key redirects with the stored target", async () => {
-  assert.deepEqual(await outcome("/blog/ai/"), { status: 301, location: "/tags/ai/" });
-  assert.deepEqual(await outcome("/blog/machine%20learning/index.html"), { status: 301, location: "/tags/machine-learning/" });
+test("Papyrus 6 keeps no exact redirects: an old exact address is served or not found, never redirected", async () => {
+  assert.deepEqual(await outcome("/blog/ai/"), { status: 301, location: "/articles/ai/" }); // only the /blog/<slug>/ pattern applies
+  assert.deepEqual(await outcome("/platform/primus/"), { rewritten: "/platform/primus/index.html" });
 });
 
 test("pattern rules redirect any slug and keep the target shape", async () => {
@@ -27,10 +27,6 @@ test("pattern rules redirect any slug and keep the target shape", async () => {
   assert.deepEqual(await outcome("/blog/something/index.html"), { status: 301, location: "/articles/something/" });
   assert.deepEqual(await outcome("/blog/page/3/"), { status: 301, location: "/articles/page/3/" });
   assert.deepEqual(await outcome("/blog/page/3/index.html"), { status: 301, location: "/articles/page/3/" });
-});
-
-test("an exact key wins over a pattern", async () => {
-  assert.deepEqual(await outcome("/blog/ai/"), { status: 301, location: "/tags/ai/" });
 });
 
 test("the biased-decisions wildcard sends the rest of the path to the sub-domain", async () => {
@@ -92,9 +88,3 @@ test("the rules the previous host never matched stay unmatched", async () => {
   }
 });
 
-test("a solution with its own site redirects there, however its old URL is spelled", async () => {
-  const site = { status: 301, location: "https://primus.anth.us" };
-  assert.deepEqual(await outcome("/platform/primus/"), site);
-  assert.deepEqual(await outcome("/platform/primus/index.html"), site);
-  assert.deepEqual(await outcome("/platform/primus"), { status: 301, location: "/platform/primus/" });
-});
