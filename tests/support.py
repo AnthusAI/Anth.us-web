@@ -1,7 +1,7 @@
 """Projecting the synthetic fixture corpus (tests/fixtures/content) through the real site configuration.
 
 ``project_fixture()`` runs ``web/projection.json`` and the hooks of ``web/hooks.py`` over the fixture items with
-Papyrus's ``StandardMarkusProjector`` and returns a ``Projection``: every file written, the redirects stored, and the
+Papyrus's ``StandardMarkusProjector`` and returns a ``Projection``: every file written and the
 projection report. Projections are memoised per environment, so the whole suite projects a handful of times.
 """
 
@@ -106,24 +106,6 @@ class FakeRenditionStore:
         self.objects[key] = body
 
 
-class MemoryRedirectStore:
-    def __init__(self) -> None:
-        self.mapping: dict[str, str] = {}
-
-    def put_all(self, redirects):
-        self.mapping.update(redirects)
-
-    def delete_all(self, sources):
-        for source in sources:
-            self.mapping.pop(source, None)
-
-    def list_all(self):
-        return dict(self.mapping)
-
-    def get(self, source):
-        return self.mapping.get(source)
-
-
 @contextmanager
 def site_environment(mode: str = "production"):
     """Set the variables the projector reads: ``production`` (anth.us) or ``guarded`` (a staging origin)."""
@@ -149,12 +131,11 @@ def make_projector(store: FakeRenditionStore | None = None, mode: str = "product
         return MarkusSiteProjector.from_static_directory(WEB, renditions=store or FakeRenditionStore())
 
 
-def make_context(content: Path, out: Path, *, mode: str = "production", store=None, redirects=None, writer=None, keep_state=False):
+def make_context(content: Path, out: Path, *, mode: str = "production", store=None, writer=None, keep_state=False):
     return ProjectionContext(
         source=DirectoryContentSource(content),
         projector=make_projector(store, mode),
         writer=writer or LocalDirectoryWriter(out),
-        redirect_store=redirects if redirects is not None else MemoryRedirectStore(),
         keep_state=keep_state,
     )
 
@@ -162,7 +143,6 @@ def make_context(content: Path, out: Path, *, mode: str = "production", store=No
 @dataclass
 class Projection:
     out: Path
-    redirects: dict[str, str]
     report: object
     files: dict[str, bytes] = field(default_factory=dict)
 
@@ -194,7 +174,7 @@ def project_directory(content: Path, *, mode: str = "production", store=None) ->
     context = make_context(content, out, mode=mode, store=store)
     report = project_all(context)
     assert report.ok, report.errors
-    return Projection(out=out, redirects=dict(context.redirect_store.mapping), report=report)
+    return Projection(out=out, report=report)
 
 
 def project_fixture(mode: str = "production") -> Projection:

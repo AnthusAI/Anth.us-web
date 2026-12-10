@@ -68,10 +68,6 @@ def page_inputs(site):
     return links.url_map(site).fingerprint()
 
 
-def redirects(site):
-    return links.legacy_redirects(site)
-
-
 # ------------------------------------------------------------------ the page
 
 

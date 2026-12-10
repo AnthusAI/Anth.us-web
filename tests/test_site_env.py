@@ -101,7 +101,8 @@ class ProjectedOutput(unittest.TestCase):
     def test_site_files(self):
         self.assertEqual(
             self.production.text("robots.txt"),
-            "User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: https://anth.us/sitemap-index.xml\n",
+            "User-agent: *\nAllow: /\nDisallow: /_story-history/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /_story-history/\n\n"
+            "User-agent: Google-Extended\nAllow: /\nDisallow: /_story-history/\n\nSitemap: https://anth.us/sitemap-index.xml\n",
         )
         self.assertEqual(self.guarded.text("robots.txt"), "User-agent: *\nDisallow: /\n")
         self.assertIn("<loc>https://anth.us/sitemap-0.xml</loc>", self.production.text("sitemap-index.xml"))

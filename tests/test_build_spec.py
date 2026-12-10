@@ -7,10 +7,11 @@ Gherkin (observable behaviour; the executable checks are below):
 
   Scenario: The build registers procedures, applies agents and reconciles schedules after the backend deploys
     Then "amplify.yml" runs these commands in order
-      | npx papyrus-infra backend-deploy       |
-      | papyrus procedures seed-required       |
-      | papyrus agents apply                   |
-      | papyrus agents schedules --site anth-us |
+      | npx papyrus-infra backend-deploy                         |
+      | python -m papyrus.site_build seed-required                |
+      | python -m papyrus.site_build apply-definitions            |
+      | python -m papyrus.site_build sync-schedules --brand anth-us |
+      | python -m papyrus.site_build write-listeners              |
 
   Scenario: The build installs the Papyrus CLI at the version the site pins
     Then the CLI version in "amplify.yml" equals "papyrusVersion" in "infra/site.json"
@@ -35,9 +36,10 @@ class BuildSpecTest(unittest.TestCase):
         position = -1
         for wanted in (
             "npx papyrus-infra backend-deploy",
-            "papyrus procedures seed-required",
-            "papyrus agents apply",
-            f"papyrus agents schedules --site {self.site['brand']}",
+            "python -m papyrus.site_build seed-required",
+            "python -m papyrus.site_build apply-definitions",
+            f"python -m papyrus.site_build sync-schedules --brand {self.site['brand']}",
+            "python -m papyrus.site_build write-listeners",
         ):
             following = [index for index, line in enumerate(lines) if index > position and wanted in line]
             self.assertTrue(following, f"no command containing {wanted!r} after position {position}")
