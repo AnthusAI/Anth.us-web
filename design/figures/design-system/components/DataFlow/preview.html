@@ -1,0 +1,20 @@
+<!-- @dsCard group="Patterns" height=370 subtitle="Privacy and security: data flows across trust zones" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:12px;background:transparent}</style></head>
+<body>
+<template id="fig"><svg class="dg-svg" viewBox="0 0 440 236" role="img"><defs>
+<marker id="__a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head"/></marker>
+<marker id="__ae" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-em"/></marker>
+<marker id="__as" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-machine"/></marker>
+<marker id="__ag" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-human"/></marker>
+<marker id="__ao" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-alert"/></marker>
+<marker id="__ap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-model"/></marker>
+</defs><rect x="0" y="20" width="150" height="210" rx="16" class="dg-region"/><text x="14" y="42" class="dg-t-label">Customer side</text><rect x="170" y="20" width="270" height="210" rx="16" class="dg-region"/><text x="184" y="42" class="dg-t-label">Our cloud</text><rect x="304" y="54" width="124" height="164" rx="12" class="dg-fill-alert-tint"/><text x="316" y="74" class="dg-t-label dg-t-alert">PII zone</text><rect x="14" y="70" width="122" height="48" rx="8" class="dg-node-outline"/><text x="75.0" y="99.0" text-anchor="middle" class="dg-t-label">Call audio</text><rect x="14" y="150" width="122" height="48" rx="8" class="dg-node-outline"/><text x="75.0" y="179.0" text-anchor="middle" class="dg-t-label">Agent notes</text><rect x="184" y="70" width="104" height="48" rx="8" class="dg-node-human"/><text x="236.0" y="91.0" text-anchor="middle" class="dg-t-strong">Redactor</text><text x="236.0" y="107.0" text-anchor="middle" class="dg-t-chip">strips PII</text><rect x="184" y="150" width="104" height="48" rx="8" class="dg-node-model"/><text x="236.0" y="179.0" text-anchor="middle" class="dg-t-strong">Classifier</text><rect x="316" y="86" width="100" height="48" rx="8" class="dg-node-alert"/><text x="366.0" y="107.0" text-anchor="middle" class="dg-t-strong">Raw store</text><text x="366.0" y="123.0" text-anchor="middle" class="dg-t-chip">AES-256</text><path d="M136,94 H182" class="dg-edge dg-edge-alert" marker-end="url(#__ao)"/><path d="M136,174 C160,174 160,132 236,120" class="dg-edge-em dg-edge-alert" marker-end="url(#__ao)"/><text x="150" y="214" class="dg-t-small dg-t-alert">unredacted path</text><path d="M236,118 V148" class="dg-edge dg-edge-machine" marker-end="url(#__as)"/><path d="M288,94 C300,94 300,110 314,110" class="dg-edge dg-edge-alert" marker-end="url(#__ao)"/><text x="0" y="12" class="dg-t-small">Trust zones are fills; the finding is the one heavy edge.</text></svg></template>
+<div class="dg-pair" id="pair"></div>
+<script>
+(function(){var src=document.getElementById('fig').innerHTML,host=document.getElementById('pair');
+['light','dark'].forEach(function(theme){var panel=document.createElement('div');panel.setAttribute('data-theme',theme);
+var body=src.split('__').join(theme+'-'),isFigure=src.indexOf('dg-figure')>=0;if(isFigure){panel.style.background='var(--page)';}else{body='<div class="dg-panel" style="padding:14px">'+body+'</div>';}
+panel.innerHTML='<p class="dg-pair-label">'+(theme==='light'?'day':'night')+(isFigure?' · on the page':'')+'</p>'+body;host.appendChild(panel);});})();
+</script>
+</body></html>

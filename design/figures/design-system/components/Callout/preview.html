@@ -1,0 +1,20 @@
+<!-- @dsCard group="Primitives" height=380 subtitle="Values, highlight bands and direct labels" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:12px;background:transparent}</style></head>
+<body>
+<template id="fig"><svg class="dg-svg" viewBox="0 0 440 255" role="img"><defs>
+<marker id="__a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head"/></marker>
+<marker id="__ae" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-em"/></marker>
+<marker id="__as" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-machine"/></marker>
+<marker id="__ag" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-human"/></marker>
+<marker id="__ao" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-alert"/></marker>
+<marker id="__ap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-model"/></marker>
+</defs><line x1="20" y1="40" x2="430" y2="40" class="dg-grid"/><line x1="20" y1="120" x2="430" y2="120" class="dg-grid"/><line x1="20" y1="200" x2="430" y2="200" class="dg-axis"/><rect x="250" y="20" width="56" height="180" class="dg-fill-signal-tint"/><text x="278" y="14" text-anchor="middle" class="dg-t-small">Release</text><polyline points="30,160 90,158 150,155 210,150 250,140 278,52 320,100 380,140 425,150" class="dg-edge-em"/><polyline points="30,190 90,189 150,188 210,186 250,182 278,150 320,176 380,186 425,188" class="dg-edge"/><circle cx="278" cy="52" r="5" class="dg-dot-signal"/><text x="290" y="58" class="dg-t-value dg-t-signal">9.6%</text><circle cx="425" cy="150" r="4" class="dg-dot-signal"/><text x="425" y="230" text-anchor="end" class="dg-t-strong dg-t-signal">Touches the topic</text><text x="425" y="248" text-anchor="end" class="dg-t-label">6.1%</text><line x1="425" y1="156" x2="425" y2="214" class="dg-grid"/><circle cx="425" cy="188" r="4" class="dg-dot"/></svg></template>
+<div class="dg-pair" id="pair"></div>
+<script>
+(function(){var src=document.getElementById('fig').innerHTML,host=document.getElementById('pair');
+['light','dark'].forEach(function(theme){var panel=document.createElement('div');panel.setAttribute('data-theme',theme);
+var body=src.split('__').join(theme+'-'),isFigure=src.indexOf('dg-figure')>=0;if(isFigure){panel.style.background='var(--page)';}else{body='<div class="dg-panel" style="padding:14px">'+body+'</div>';}
+panel.innerHTML='<p class="dg-pair-label">'+(theme==='light'?'day':'night')+(isFigure?' · on the page':'')+'</p>'+body;host.appendChild(panel);});})();
+</script>
+</body></html>

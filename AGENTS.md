@@ -330,3 +330,7 @@ Hierarchy: initiative, epic, task, sub-task; stories hold Gherkin, not implement
   [markus-content-markup](https://github.com/AnthusAI/Papyrus/blob/main/docs/markus-content-markup.md).
 * This repository has no `docs/` directory. Design: `web/DESIGN.md`. Infrastructure: `infra/README.md`. Doctrine mirror:
   `corpora/papyrus-publication-doctrine.yml` (approved 2026-10-21; nothing reads it at build time).
+
+## Figures
+
+The figure design system (Anthus Figures) lives in `design/figures/design-system/`, in Papyrus's native layout: `tokens.json` is the source, `figures.json` maps figure roles to tokens, `README.md` and `components/*/README.md` are the guide agents read (`papyrus figures design show --guide`), and `fonts/` holds the TTF faces the renderer embeds. It is a fork of Machines on Machines Figures with this site's fonts and colours; the matching Claude Design System artifact is https://claude.ai/artifact/4zqyehm9eqQ4E8NqWKjdw8. The `design-system` job in `.github/workflows/deploy.yml` publishes it to the newsroom after each deploy (`papyrus figures publish-design-system`).

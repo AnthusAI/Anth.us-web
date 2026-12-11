@@ -1,0 +1,26 @@
+<!-- @dsCard group="Shell" height=430 subtitle="Frame band, canvas panel, title, caption" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:12px;background:transparent}</style></head>
+<body>
+<template id="fig"><div class="dg-figure" style="padding:16px">
+<div class="figure-title" style="font-size:22px;line-height:24px;margin:0 0 12px">Requests per day</div>
+<div class="dg-panel" style="padding:14px">
+<svg class="dg-svg" viewBox="0 0 400 150">
+<line x1="30" y1="20" x2="390" y2="20" class="dg-grid"/><line x1="30" y1="70" x2="390" y2="70" class="dg-grid"/><line x1="30" y1="120" x2="390" y2="120" class="dg-axis"/>
+<text x="24" y="24" text-anchor="end" class="dg-t-small">2k</text><text x="24" y="74" text-anchor="end" class="dg-t-small">1k</text><text x="24" y="124" text-anchor="end" class="dg-t-small">0</text>
+<rect x="268" y="10" width="40" height="110" class="dg-fill-signal-tint"/>
+<polyline points="40,100 85,98 130,96 175,94 220,92 265,80 288,30 330,60 375,90" class="dg-edge"/>
+<polyline points="265,80 288,30 330,60" class="dg-edge-em"/>
+<circle cx="288" cy="30" r="4" class="dg-dot-signal"/><text x="288" y="20" text-anchor="middle" class="dg-t-value dg-t-signal" style="font-size:15px">1.9k</text>
+<text x="40" y="140" class="dg-t-small">Mon</text><text x="288" y="140" text-anchor="middle" class="dg-t-small">Launch</text><text x="375" y="140" text-anchor="end" class="dg-t-small">Sun</text>
+</svg></div>
+<p class="caption dg-caption" style="font-size:12px;line-height:17px;margin-top:10px">Traffic peaked on launch day. The caption says what to notice, not what the axes are.</p>
+</div></template>
+<div class="dg-pair" id="pair"></div>
+<script>
+(function(){var src=document.getElementById('fig').innerHTML,host=document.getElementById('pair');
+['light','dark'].forEach(function(theme){var panel=document.createElement('div');panel.setAttribute('data-theme',theme);
+var body=src.split('__').join(theme+'-'),isFigure=src.indexOf('dg-figure')>=0;if(isFigure){panel.style.background='var(--page)';}else{body='<div class="dg-panel" style="padding:14px">'+body+'</div>';}
+panel.innerHTML='<p class="dg-pair-label">'+(theme==='light'?'day':'night')+(isFigure?' · on the page':'')+'</p>'+body;host.appendChild(panel);});})();
+</script>
+</body></html>

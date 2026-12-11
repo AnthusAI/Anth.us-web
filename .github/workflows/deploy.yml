@@ -49,3 +49,26 @@ jobs:
     with:
       app-id: d7s858igkyct5
       role-to-assume: arn:aws:iam::712236451410:role/anth-us-github-deploy
+
+  design-system:
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: arn:aws:iam::712236451410:role/anth-us-github-ci
+          aws-region: us-east-1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "papyrus-newsroom==6.9.0"
+      - run: python -m papyrus.site_build publish-design-system design/figures/design-system --reason "Release ${{ github.sha }}" --author-label "Anthus release (GitHub Actions)"
+        env:
+          PAPYRUS_GRAPHQL_AUTH: iam
+          PAPYRUS_GRAPHQL_ENDPOINT: https://2m5fh2nqlnfxlfg2mxepp7tdbm.appsync-api.us-east-1.amazonaws.com/graphql
