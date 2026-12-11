@@ -1,0 +1,20 @@
+<!-- @dsCard group="Patterns" height=370 subtitle="Line and scatter charts: one coloured series, the rest neutral" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:12px;background:transparent}</style></head>
+<body>
+<template id="fig"><svg class="dg-svg" viewBox="0 0 440 228" role="img"><defs>
+<marker id="__a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head"/></marker>
+<marker id="__ae" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-em"/></marker>
+<marker id="__as" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-machine"/></marker>
+<marker id="__ag" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-human"/></marker>
+<marker id="__ao" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-alert"/></marker>
+<marker id="__ap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" class="dg-head-model"/></marker>
+</defs><line x1="34" y1="20" x2="360" y2="20" class="dg-grid"/><line x1="34" y1="80" x2="360" y2="80" class="dg-grid"/><line x1="34" y1="140" x2="360" y2="140" class="dg-grid"/><line x1="34" y1="200" x2="360" y2="200" class="dg-axis"/><text x="28" y="24" text-anchor="end" class="dg-t-small">0.32</text><text x="28" y="84" text-anchor="end" class="dg-t-small">0.28</text><text x="28" y="144" text-anchor="end" class="dg-t-small">0.24</text><text x="28" y="204" text-anchor="end" class="dg-t-small">0.20</text><polyline points="50,40 100,70 150,100 200,108 250,140 300,150 350,172" class="dg-edge dg-edge-model"/><polyline points="50,60 100,82 150,96 200,120 250,124 300,132 350,138" class="dg-edge"/><circle cx="50" cy="40" r="4" class="dg-dot-model"/><circle cx="100" cy="70" r="4" class="dg-dot-model"/><circle cx="150" cy="100" r="4" class="dg-dot-model"/><circle cx="200" cy="108" r="4" class="dg-dot-model"/><circle cx="250" cy="140" r="4" class="dg-dot-model"/><circle cx="300" cy="150" r="4" class="dg-dot-model"/><circle cx="350" cy="172" r="4" class="dg-dot-model"/><circle cx="350" cy="192" r="6" class="dg-node-ghost" style="stroke:var(--ink-muted);stroke-dasharray:none;stroke-width:1.5px"/><circle cx="350" cy="192" r="2.5" class="dg-dot"/><text x="364" y="177" class="dg-t-strong dg-t-model">Ours</text><text x="364" y="142" class="dg-t-label dg-t-muted">Baseline</text><text x="364" y="196" class="dg-t-small">internal</text><text x="50" y="220" class="dg-t-small">2023</text><text x="350" y="220" text-anchor="end" class="dg-t-small">2027</text></svg></template>
+<div class="dg-pair" id="pair"></div>
+<script>
+(function(){var src=document.getElementById('fig').innerHTML,host=document.getElementById('pair');
+['light','dark'].forEach(function(theme){var panel=document.createElement('div');panel.setAttribute('data-theme',theme);
+var body=src.split('__').join(theme+'-'),isFigure=src.indexOf('dg-figure')>=0;if(isFigure){panel.style.background='var(--page)';}else{body='<div class="dg-panel" style="padding:14px">'+body+'</div>';}
+panel.innerHTML='<p class="dg-pair-label">'+(theme==='light'?'day':'night')+(isFigure?' · on the page':'')+'</p>'+body;host.appendChild(panel);});})();
+</script>
+</body></html>

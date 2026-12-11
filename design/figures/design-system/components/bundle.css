@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Jersey+25&family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap");
+
+/* Figure shell: frame band, canvas panel, caption below. Grouping is done with flat fills, never divider rules. */
+.dg-figure { background: var(--surface-frame); border-radius: var(--radius-lg); padding: var(--space-8); color: var(--ink); font-family: var(--font-sans); }
+.dg-figure > .figure-title { color: var(--ink-strong); margin: 0 0 var(--space-6); }
+.dg-panel { background: var(--surface-canvas); border-radius: var(--radius-xl); padding: var(--space-6); }
+.dg-caption { color: var(--ink-muted); max-width: 68ch; margin: var(--space-4) 0 0; }
+.dg-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Side-by-side light/dark pairing used by previews and exports. */
+.dg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.dg-pair > [data-theme] { background: var(--surface-frame); border-radius: var(--radius-lg); padding: var(--space-4); color: var(--ink); font-family: var(--font-sans); }
+.dg-pair-label { font: 600 11px/14px var(--font-mono); letter-spacing: .04em; color: var(--ink-muted); margin: 0 0 var(--space-2); }
+
+/* SVG text */
+.dg-t { font-family: var(--font-sans); fill: var(--ink); }
+.dg-t-title { font: 400 20px/24px var(--font-display); letter-spacing: .02em; fill: var(--ink-strong); }
+.dg-t-label { font: 600 14px var(--font-sans); fill: var(--ink); }
+.dg-t-strong { font: 800 14px var(--font-sans); fill: var(--ink-strong); }
+.dg-t-small { font: 600 12px var(--font-sans); fill: var(--ink-muted); }
+.dg-t-value { font: 800 22px var(--font-sans); fill: var(--ink-strong); }
+.dg-t-mono { font: 450 12.5px var(--font-mono); fill: var(--ink); }
+.dg-t-chip { font: 500 11px var(--font-mono); letter-spacing: .02em; fill: var(--ink-muted); }
+.dg-t-math { font: italic 400 17px var(--font-math); fill: var(--ink-strong); }
+.dg-t-signal { fill: var(--signal-ink); }
+.dg-t-human { fill: var(--human-ink); }
+.dg-t-machine { fill: var(--machine-ink); }
+.dg-t-alert { fill: var(--alert-ink); }
+.dg-t-model { fill: var(--model-ink); }
+.dg-t-muted { fill: var(--ink-muted); }
+
+/* Regions and nodes */
+.dg-region { fill: var(--surface-region); }
+.dg-region-strong { fill: var(--surface-region-strong); }
+.dg-canvas { fill: var(--surface-canvas); }
+.dg-node { fill: var(--surface-region); stroke: none; }
+.dg-node-outline { fill: var(--surface-canvas); stroke: var(--stroke); stroke-width: var(--stroke-base); }
+.dg-node-signal { fill: var(--signal-tint); stroke: var(--signal); stroke-width: var(--stroke-base); }
+.dg-node-human { fill: var(--human-tint); stroke: var(--human); stroke-width: var(--stroke-base); }
+.dg-node-machine { fill: var(--machine-tint); stroke: var(--machine); stroke-width: var(--stroke-base); }
+.dg-node-alert { fill: var(--alert-tint); stroke: var(--alert); stroke-width: var(--stroke-base); }
+.dg-node-model { fill: var(--model-tint); stroke: var(--model); stroke-width: var(--stroke-base); }
+.dg-fill-signal-tint { fill: var(--signal-tint); }
+.dg-fill-human-tint { fill: var(--human-tint); }
+.dg-fill-machine-tint { fill: var(--machine-tint); }
+.dg-fill-alert-tint { fill: var(--alert-tint); }
+.dg-fill-model-tint { fill: var(--model-tint); }
+.dg-node-ghost { fill: none; stroke: var(--ink-faint); stroke-width: var(--stroke-hair); stroke-dasharray: 4 4; }
+.dg-recede { opacity: var(--opacity-recede); }
+
+/* Edges */
+.dg-edge { fill: none; stroke: var(--stroke); stroke-width: var(--stroke-base); stroke-linecap: round; stroke-linejoin: round; }
+.dg-edge-em { fill: none; stroke: var(--signal); stroke-width: var(--stroke-em); stroke-linecap: round; stroke-linejoin: round; }
+.dg-edge-async { stroke-dasharray: 5 5; }
+.dg-edge-machine { stroke: var(--machine); }
+.dg-edge-human { stroke: var(--human); }
+.dg-edge-alert { stroke: var(--alert); }
+.dg-edge-model { stroke: var(--model); }
+.dg-head { fill: var(--stroke); }
+.dg-head-em { fill: var(--signal); }
+.dg-head-machine { fill: var(--machine); }
+.dg-head-human { fill: var(--human); }
+.dg-head-alert { fill: var(--alert); }
+.dg-head-model { fill: var(--model); }
+
+/* Marks */
+.dg-dot { fill: var(--stroke); }
+.dg-dot-signal { fill: var(--signal); }
+.dg-dot-human { fill: var(--human); }
+.dg-dot-machine { fill: var(--machine); }
+.dg-dot-alert { fill: var(--alert); }
+.dg-dot-model { fill: var(--model); }
+.dg-grid { stroke: var(--stroke-subtle); stroke-width: var(--stroke-hair); }
+.dg-axis { stroke: var(--stroke); stroke-width: var(--stroke-base); fill: none; }
+.dg-ramp-1 { fill: var(--ramp-1); } .dg-ramp-2 { fill: var(--ramp-2); } .dg-ramp-3 { fill: var(--ramp-3); } .dg-ramp-4 { fill: var(--ramp-4); } .dg-ramp-5 { fill: var(--ramp-5); }
+
+/* Badge: tinted pill with ink text — never a dark block with light text in light mode. */
+.dg-badge-signal { fill: var(--signal-tint); }
+.dg-badge-human { fill: var(--human-tint); }
+.dg-badge-alert { fill: var(--alert-tint); }

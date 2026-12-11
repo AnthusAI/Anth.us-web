@@ -1,0 +1,217 @@
+{
+  "publication": "Anthus",
+  "canvas": {
+    "diagram_width": 960,
+    "illustration_width": 960,
+    "illustration_height": 540,
+    "article_width": 630,
+    "phone_width": 343,
+    "max_height": 1400,
+    "margin": 32,
+    "article_text_min": 12,
+    "phone_text_min": 6.5,
+    "line_min": 1.5,
+    "export_scale": 2,
+    "phone_line_min": 0.53,
+    "label_target_characters": 25,
+    "label_limit_characters": 30
+  },
+  "fonts": {
+    "display": {
+      "family": "Jersey 25",
+      "file": "fonts/Jersey25-Regular.ttf",
+      "weight": "400"
+    },
+    "sans": {
+      "family": "Geist",
+      "file": "fonts/Geist-Variable.ttf",
+      "weight": "100 900"
+    }
+  },
+  "web_font_link": "https://fonts.googleapis.com/css2?family=Jersey+25&family=Geist:wght@400;600;800&display=swap",
+  "figure_roles": {
+    "page": "page",
+    "ground": "surface-frame",
+    "inset": "surface-canvas",
+    "region": "surface-region",
+    "ink": "ink",
+    "ink-strong": "ink-strong",
+    "ink-muted": "ink-muted",
+    "focal": "signal-tint",
+    "on-focal": "ink-strong",
+    "focal-mark": "signal",
+    "machine-fill": "machine-tint",
+    "on-machine": "ink-strong",
+    "machine-mark": "machine-ink",
+    "human-fill": "human-tint",
+    "on-human": "ink-strong",
+    "human-mark": "human-ink",
+    "model-fill": "model-tint",
+    "on-model": "ink-strong",
+    "model-mark": "model-ink",
+    "alert-fill": "alert-tint",
+    "on-alert": "ink-strong",
+    "alert-mark": "alert-ink",
+    "hatch": "surface-region-strong",
+    "structure": "stroke",
+    "outline": "stroke",
+    "grid": "stroke-subtle",
+    "brand": "brand",
+    "on-brand": "on-brand"
+  },
+  "type_roles": {
+    "numeral": "figure-numeral",
+    "head": "figure-head",
+    "statement": "figure-statement",
+    "label": "figure-label",
+    "detail": "figure-detail",
+    "stamp": "figure-stamp"
+  },
+  "uppercase_type_roles": [
+    "stamp"
+  ],
+  "profile": {
+    "name": "Anthus Figures",
+    "slug": "anthus",
+    "source_url": "none",
+    "notes": "Forked from Machines on Machines Figures; edit tokens.json, not this mapping"
+  },
+  "skill_roles": {
+    "paper": {
+      "token": "page",
+      "note": "Page ground behind the figure"
+    },
+    "paper-2": {
+      "token": "surface-frame",
+      "note": "The figure's ground: a frame that differs from the page"
+    },
+    "ink": {
+      "token": "ink",
+      "note": "Default text and lines"
+    },
+    "ink-strong": {
+      "token": "ink-strong",
+      "note": "Titles, the key label, text on the focal mark"
+    },
+    "muted": {
+      "token": "ink-muted",
+      "note": "Secondary text, arrows, walls, axes"
+    },
+    "soft": {
+      "token": "stroke",
+      "note": "Outlines and setting"
+    },
+    "rule": {
+      "token": "stroke-subtle",
+      "note": "Gridlines, ticks and mock text lines"
+    },
+    "rule-solid": {
+      "token": "stroke",
+      "note": "Card and box outlines, 2px"
+    },
+    "accent": {
+      "token": "signal",
+      "note": "The focal mark's outline and the path to it, ink blue"
+    },
+    "accent-tint": {
+      "token": "signal-tint",
+      "note": "The focal mark's fill: seal yellow, a highlighter, never an inverted tile"
+    },
+    "link": {
+      "token": "machine-ink",
+      "note": "Marks on a machine fill"
+    }
+  },
+  "skill_type_roles": {
+    "title": {
+      "style": "figure-head",
+      "usage": "Jersey 25. Dates, column heads, and the page title if the skill asks for one"
+    },
+    "node-name": {
+      "style": "figure-statement",
+      "usage": "Geist 800. Names and one-line step sentences"
+    },
+    "sublabel": {
+      "style": "figure-detail",
+      "usage": "Geist 500. Ticks, axis titles, sublabels, keys and sources"
+    },
+    "eyebrow": {
+      "style": "figure-stamp",
+      "usage": "Geist 800, uppercase. Stamps only"
+    },
+    "arrow-label": {
+      "style": "figure-label",
+      "usage": "Geist 600, sentence case, never tracked"
+    },
+    "callout": {
+      "style": "figure-label",
+      "usage": "Geist 600. The skill's italic serif is retired"
+    }
+  },
+  "contrast_pairs": [
+    [
+      "ink",
+      "ground"
+    ],
+    [
+      "ink",
+      "inset"
+    ],
+    [
+      "ink",
+      "hatch"
+    ],
+    [
+      "ink-strong",
+      "ground"
+    ],
+    [
+      "ink-muted",
+      "ground"
+    ],
+    [
+      "ink-muted",
+      "inset"
+    ],
+    [
+      "on-focal",
+      "focal"
+    ],
+    [
+      "on-machine",
+      "machine-fill"
+    ],
+    [
+      "machine-mark",
+      "machine-fill"
+    ],
+    [
+      "machine-mark",
+      "inset"
+    ],
+    [
+      "on-human",
+      "human-fill"
+    ],
+    [
+      "human-mark",
+      "human-fill"
+    ],
+    [
+      "ink-muted",
+      "machine-fill"
+    ],
+    [
+      "ink-muted",
+      "human-fill"
+    ],
+    [
+      "on-model",
+      "model-fill"
+    ],
+    [
+      "on-alert",
+      "alert-fill"
+    ]
+  ]
+}

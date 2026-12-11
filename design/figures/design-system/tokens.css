@@ -1,0 +1,110 @@
+/* Anthus Figures — generated from tokens.json */
+@font-face { font-family: "Jersey 25"; src: url("fonts/Jersey25-Regular.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.ttf"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root, [data-theme="light"] {
+  --page: #fbfdff;
+  --surface-frame: #e2eff9;
+  --surface-canvas: #fbfdff;
+  --surface-region: #eef5fb;
+  --surface-region-strong: #e0eaf3;
+  --ink-strong: #1b1426;
+  --ink: #463d53;
+  --ink-muted: #5a5267;
+  --ink-faint: #b4bccb;
+  --stroke-subtle: #d6e6f2;
+  --stroke: #787e92;
+  --signal: #c8407f;
+  --signal-tint: #f9c9e1;
+  --signal-ink: #9b165d;
+  --machine: #0378bd;
+  --machine-tint: #d6eaf8;
+  --machine-ink: #04619a;
+  --human: #9c6d24;
+  --human-tint: #f3e6cf;
+  --human-ink: #77521a;
+  --model: #7454c8;
+  --model-tint: #e7e0f7;
+  --model-ink: #5b3fae;
+  --alert: #c23b3b;
+  --alert-tint: #f8dcdc;
+  --alert-ink: #9e2b2b;
+  --ramp-1: #d6eaf8;
+  --ramp-2: #a1cee9;
+  --ramp-3: #6cb1da;
+  --ramp-4: #3894cc;
+  --ramp-5: #0378bd;
+  --brand: #dc5497;
+  --on-brand: #fbfdff;
+}
+[data-theme="dark"] {
+  --page: #0e0b16;
+  --surface-frame: #211a2c;
+  --surface-canvas: #0e0b16;
+  --surface-region: #1b1626;
+  --surface-region-strong: #272034;
+  --ink-strong: #f3eef8;
+  --ink: #c3b9d0;
+  --ink-muted: #a097b0;
+  --ink-faint: #463c55;
+  --stroke-subtle: #2e2540;
+  --stroke: #7d7290;
+  --signal: #ff57b4;
+  --signal-tint: #4a1a36;
+  --signal-ink: #ff7cc4;
+  --machine: #3fb2f7;
+  --machine-tint: #10304a;
+  --machine-ink: #6cc4f9;
+  --human: #e0b46a;
+  --human-tint: #3a2c16;
+  --human-ink: #e8c27e;
+  --model: #b59cf5;
+  --model-tint: #2c2245;
+  --model-ink: #c4b0f8;
+  --alert: #f08a8a;
+  --alert-tint: #401f24;
+  --alert-ink: #f4a0a0;
+  --ramp-1: #10304a;
+  --ramp-2: #1c5075;
+  --ramp-3: #2871a0;
+  --ramp-4: #3392cc;
+  --ramp-5: #3fb2f7;
+  --brand: #ff57b4;
+  --on-brand: #0e0b16;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --stroke-hair: 1px;
+  --stroke-base: 1.5px;
+  --stroke-em: 2.5px;
+  --opacity-recede: 0.45;
+  --font-display: "Jersey 25", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --font-math: Newsreader, Georgia, serif;
+}
+.figure-title { font-family: var(--font-display); font-size: 30px; line-height: 32px; font-weight: 400; letter-spacing: 0em; }
+.panel-title { font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: 0em; }
+.value { font-family: var(--font-sans); font-size: 22px; line-height: 26px; font-weight: 800; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 18px; font-weight: 600; }
+.label-small { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 14px; line-height: 21px; font-weight: 400; }
+.mono-label { font-family: var(--font-mono); font-size: 12.5px; line-height: 16px; font-weight: 450; }
+.mono-chip { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.math-var { font-family: var(--font-math); font-size: 17px; line-height: 22px; font-weight: 400; font-style: italic; }
+.figure-numeral { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 400; }
+.figure-head { font-family: var(--font-display); font-size: 26px; line-height: 1.1; font-weight: 400; }
+.figure-statement { font-family: var(--font-sans); font-size: 26px; line-height: 1.25; font-weight: 800; }
+.figure-label { font-family: var(--font-sans); font-size: 22px; line-height: 1.35; font-weight: 600; }
+.figure-detail { font-family: var(--font-sans); font-size: 19px; line-height: 1.35; font-weight: 500; }
+.figure-stamp { font-family: var(--font-sans); font-size: 19px; line-height: 1.2; font-weight: 800; letter-spacing: 0.08em; }

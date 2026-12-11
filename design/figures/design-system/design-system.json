@@ -1,0 +1,24 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T12:37:11Z"
+ },
+ "title": "Anthus Figures",
+ "namespace": "anthus-figures",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Ryan",
+  "at": "2026-12-11T12:37:11Z",
+  "via": "Claude chat",
+  "note": "Forked from Machines on Machines Figures with this site's fonts and colours."
+ }
+}

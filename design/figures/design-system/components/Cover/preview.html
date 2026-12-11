@@ -1,0 +1,26 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:var(--surface-canvas)}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--surface-canvas)}
+.cv svg{position:absolute;inset:0}
+.signal{fill:var(--signal)} .tint{fill:var(--signal-tint)} .machine{fill:var(--machine)} .human{fill:var(--human)} .model{fill:var(--model)}
+.tile{rx:var(--radius-lg)}
+.name{position:absolute;left:40px;bottom:72px;margin:0;white-space:nowrap;font:400 104px/.95 var(--font-display);letter-spacing:-.01em;color:var(--ink-strong)}
+.tag{position:absolute;left:42px;bottom:36px;margin:0;max-width:600px;font:500 14px/20px var(--font-sans);color:var(--ink-muted)}
+</style></head><body><div class="cv">
+<svg width="960" height="288" viewBox="0 0 960 288">
+<!-- blocks: signal 320x128, signal-tint disc r=64, machine 160x128, human 112x128, model 184x128; radius-lg corners, bleeding off the top
+     arrangement: top-band skeleton (the name is too wide for the left zone), a strip of unequal bands
+     pattern: four signal-tint discs on the signal slab, the highlighter the figures use for the focal mark
+     scales: space-2 gaps (8px), radius-lg (16px) corners, disc pitch 64px -->
+<rect x="40" y="-16" width="320" height="128" class="signal tile"/>
+<circle cx="88" cy="56" r="14" class="tint"/><circle cx="152" cy="56" r="14" class="tint"/><circle cx="216" cy="56" r="14" class="tint"/><circle cx="280" cy="56" r="14" class="tint"/>
+<circle cx="432" cy="48" r="64" class="tint"/>
+<rect x="504" y="-16" width="160" height="128" class="machine tile"/>
+<rect x="672" y="-16" width="112" height="128" class="human tile"/>
+<rect x="792" y="-16" width="184" height="128" class="model tile"/>
+</svg>
+<h1 class="name">Anthus Figures</h1>
+<p class="tag">Diagrams for Anthus AI Solutions.</p>
+</div></body></html>
