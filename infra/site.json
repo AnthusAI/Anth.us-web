@@ -13,7 +13,7 @@
     "mode": "managed",
     "sendingDomain": "mail.anth.us"
   },
-  "papyrusVersion": "6.7.2",
+  "papyrusVersion": "6.8.0",
   "cms": {
     "siteOrigin": "https://newsroom.anth.us",
     "staging": true,
