@@ -20,17 +20,17 @@
 </header>
 <div class="section__body"><ul class="grid grid--2"><li class="card notch  card--static"><h3>Open source</h3>
 <p>The code is public on GitHub. Run it yourself.</p>
-<p>Cyclotron, Chatticus, Papyrus and Auritus are open source, and so are the technologies under them: Kanbus, Tactus, Biblicus, Primus and Markus. Each solution has its own site with the repository and a quickstart.</p>
+<p>Cyclotron, Chatticus, Papyrus and Babulus are open source, and so are the technologies under them: Kanbus, Tactus, Biblicus, Primus and Markus. Each solution has its own site with the repository and a quickstart.</p>
 <div class="card__links"><a href="https://cyclotron.anth.us/">Cyclotron</a>
 ::endraw
 
 ::include{kind="block" name="availability-chip" product="Cyclotron"}
 
 ::raw
-<a href="https://aurit.us">Auritus</a>
+<a href="https://babul.us">Babulus</a>
 ::endraw
 
-::include{kind="block" name="availability-chip" product="Auritus"}
+::include{kind="block" name="availability-chip" product="Babulus"}
 
 ::raw
 <a href="https://p.apyr.us">Papyrus</a>
@@ -114,7 +114,7 @@
 <h2>Four things that help us reply</h2>
 </header>
 <div class="section__body"><div class="prose inquiry-guide"><p>In your message, a line on each of these helps us reply. The box starts with these prompts, so just type after each colon. Rough answers are fine, and “I don’t know yet” is a real answer.</p>
-<ol><li><strong>Which solution or problem?</strong> Cyclotron, Chatticus, Papyrus, Auritus, or the problem in your own words.</li>
+<ol><li><strong>Which solution or problem?</strong> Cyclotron, Chatticus, Papyrus, Babulus, or the problem in your own words.</li>
 <li><strong>Rough volume or scale.</strong> Decisions a month, documents, users, whatever fits.</li>
 <li><strong>Do you have an AWS account?</strong> Yes or no. We work in yours.</li>
 <li><strong>Timeline.</strong> When you need something real in front of your team.</li>

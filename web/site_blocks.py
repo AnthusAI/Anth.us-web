@@ -27,8 +27,8 @@ _SOLUTION_DESCRIPTIONS = {
                  "approval boundaries.",
     "Papyrus": "Stories move through Kanbus-governed stages from pitch to draft to published, with a human editor "
                "approving each move. Anth.us runs its own newsroom on it, and the board is public.",
-    "Auritus": "A drop-in embed that turns any page into speech with open models you choose, so visitors can listen "
-               "instead of read.",
+    "Babulus": "AI agents write scene-by-scene scripts and render on-brand videos with voiceover and motion graphics, "
+               "as portable VideoML projects you can run anywhere.",
 }
 
 def _product_card(name: str, url: str, line: str, pictogram: str, page: str | None, *, describe: bool = False) -> str:

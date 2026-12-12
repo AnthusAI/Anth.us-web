@@ -83,7 +83,7 @@ class ConversionEventWiringTests(unittest.TestCase):
 
     def test_the_solution_card_link_names_the_solution_for_attribution(self):
         page = support.project_fixture().page("/ai-solutions/")
-        for name in ("Cyclotron", "Chatticus", "Papyrus", "Auritus"):
+        for name in ("Cyclotron", "Chatticus", "Papyrus", "Babulus"):
             self.assertIn(f'href="/engage/?solution={name}"', page)
         self.assertNotIn("/engage/?solution=Primus", page)
 

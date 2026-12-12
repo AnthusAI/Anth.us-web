@@ -162,8 +162,8 @@ PRODUCTS = (
     ("Papyrus", "https://p.apyr.us",
      "An automated newsroom: agents watch your beat, research and draft, and your editors decide what publishes.",
      "newsroom", None),
-    ("Auritus", "https://aurit.us",
-     "Listen to any page: a drop-in embed that turns your content into speech with open models you choose.",
+    ("Babulus", EXTERNAL_SITES["babulus"],
+     "An agent-driven video broadcaster: scripts, voiceover and motion graphics, exported as portable VideoML.",
      "page-audio", None),
 )
 

@@ -34,11 +34,9 @@ def test_unknown_name_is_empty():
     assert solution_marks.mark("Nope") == ""
 
 
-def test_auritus_mark_is_the_decorative_announcer_image():
-    mark = solution_marks.mark("Auritus")
-    assert 'sm--auritus' in mark and 'aria-hidden="true"' in mark and 'alt=""' in mark
-    assert (Path(__file__).resolve().parents[1] / "web" / mark.split('src="/')[1].split('"')[0]).exists()
-    assert 'alt="Auritus logo"' in solution_marks.mark("Auritus", label=True)
+def test_babulus_has_no_mark_and_auritus_is_gone():
+    assert solution_marks.mark("Babulus") == ""
+    assert solution_marks.mark("Auritus") == ""
 
 
 def footer(html):
@@ -46,9 +44,9 @@ def footer(html):
     return html[begin : html.index("</footer>", begin)]
 
 
-def test_footer_carries_the_auritus_mark():
-    assert "sm--auritus" in anthus_dom.FOOTER_HTML
-    assert "sm--auritus" in footer(support.project_fixture().page("/"))
+def test_footer_carries_no_auritus_mark():
+    assert "auritus" not in anthus_dom.FOOTER_HTML.lower()
+    assert "auritus" not in footer(support.project_fixture().page("/")).lower()
 
 
 def test_footer_carries_each_mark():

@@ -1,11 +1,11 @@
-"""The featured solutions are Cyclotron, Chatticus, Papyrus and Auritus, in that order, everywhere they are listed."""
+"""The featured solutions are Cyclotron, Chatticus, Papyrus and Babulus, in that order, everywhere they are listed."""
 import re
 
 import anthus_dom
 import site_blocks
 import support
 
-FEATURED_SOLUTION_NAMES = ["Cyclotron", "Chatticus", "Papyrus", "Auritus"]
+FEATURED_SOLUTION_NAMES = ["Cyclotron", "Chatticus", "Papyrus", "Babulus"]
 
 
 def footer(html):
@@ -42,14 +42,15 @@ def test_ai_solutions_grid_lists_the_featured_solutions():
     page = support.project_fixture().page("/ai-solutions/")
     grid = products_grid(page)
     assert re.findall(r'class="product__name">([A-Za-z]+)', grid) == FEATURED_SOLUTION_NAMES
-    assert "Work with us on Auritus" in grid
+    assert "Work with us on Babulus" in grid
     assert "Work with us on Primus" not in grid
 
 
-def test_the_auritus_card_carries_the_auritus_logo_mark():
+def test_the_babulus_card_has_no_mark_and_the_page_has_no_auritus():
     page = support.project_fixture().page("/ai-solutions/")
-    auritus = next(card for card in products_grid(page).split('<li class="card notch product') if 'class="product__name">Auritus' in card)
-    assert 'sm--auritus' in auritus
+    assert "Auritus" not in page and "sm--auritus" not in page
+    babulus = next(card for card in products_grid(page).split('<li class="card notch product') if 'class="product__name">Babulus' in card)
+    assert "sm--" not in babulus
 
 
 def test_the_home_page_features_the_same_four_in_order():
@@ -60,7 +61,7 @@ def test_the_home_page_features_the_same_four_in_order():
 def test_primus_is_supporting_technology_not_featured():
     supporting_names = [entry[0] for entry in anthus_dom.SUPPORTING]
     assert "Primus" in supporting_names
-    assert "Auritus" not in supporting_names
+    assert "Babulus" not in supporting_names
     row = supporting_row(support.project_fixture().page("/"))
     assert ">Primus</a>" in row
     assert ">Auritus</a>" not in row
