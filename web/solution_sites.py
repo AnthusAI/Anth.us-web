@@ -14,6 +14,9 @@ EXTERNAL_SITES: dict[str, str] = {
     "chatticus": "https://chattic.us",
     "kanbus": "https://kanb.us",
     "tactus": "https://tactus.anth.us",
+    "babulus": "https://babul.us",
+    # Auritus was folded into Babulus: its old /platform/auritus/ URL goes to the Babulus site.
+    "auritus": "https://babul.us",
 }
 
 

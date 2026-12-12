@@ -244,7 +244,7 @@ today and are **not built**. Do not invent a substitute state here.
   historical). Edit it directly.
 * `web/legacy-redirect-rules.json` is the frozen redirect list of the previous host; keep a new page's URL out of it.
 * The featured solutions, the Primus credibility section, the proof strip and the claims-honesty wording are pinned by tests
-  (`tests/test_featured_solutions_auritus.py`, `tests/test_homepage_primus_proof.py`, and others). A copy change that breaks
+  (`tests/test_featured_solutions.py`, `tests/test_homepage_primus_proof.py`, and others). A copy change that breaks
   one is a design decision for Ryan, not a test to loosen.
 
 Things that bite:

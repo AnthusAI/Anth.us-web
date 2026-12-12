@@ -16,6 +16,11 @@ class ExternalSolutionItems(unittest.TestCase):
         for slug in EXTERNAL_SITES:
             self.assertFalse(hooks.item_filter(summary("platform", slug)), slug)
 
+    def test_babulus_has_its_own_site_and_the_retired_auritus_url_leads_there(self):
+        self.assertEqual(EXTERNAL_SITES["babulus"], "https://babul.us")
+        self.assertEqual(EXTERNAL_SITES["auritus"], "https://babul.us")
+        self.assertFalse(hooks.item_filter(summary("platform", "auritus")))
+
     def test_other_platform_items_and_articles_stay_in_the_site(self):
         self.assertTrue(hooks.item_filter(summary("platform", "biblicus")))
         self.assertTrue(hooks.item_filter(summary("articles", "x")))
@@ -25,7 +30,6 @@ class ExternalSolutionItems(unittest.TestCase):
         for slug in EXTERNAL_SITES:
             self.assertNotIn(f"platform/{slug}/index.html", files, slug)
         self.assertIn("platform/biblicus/index.html", files)
-        self.assertIn("platform/auritus/index.html", files)
         self.assertIn("articles/plain-article/index.html", files)
 
     def test_an_incremental_projection_of_one_of_them_writes_no_page(self):
