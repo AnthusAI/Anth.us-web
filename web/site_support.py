@@ -23,7 +23,8 @@ SHARE_IMAGE_WIDTH = 1200
 WEB = Path(os.environ.get("PAPYRUS_SITE_STATIC_DIR") or Path(__file__).resolve().parent)
 CONTENT_ROOT = Path(os.environ.get("ANTHUS_BUILD_DIR", "/tmp/build")) / "content-root-projector"
 SITE_ASSETS = WEB / "assets" / "site"
-SECTIONS = ("articles", "platform")
+NEWSROOM_ARTICLE_SECTIONS = ("agent-security", "agent-engineering", "models-and-evaluation", "work-and-judgment")
+SECTIONS = ("articles", *NEWSROOM_ARTICLE_SECTIONS, "platform")
 
 
 def node_for(summary) -> ContentNode:
