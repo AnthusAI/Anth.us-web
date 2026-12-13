@@ -11,7 +11,7 @@ from html import escape, unescape
 import anthus_urls as urls
 import site_support as support
 from anthus_content import POSTS_PER_PAGE, Collections
-from cards import _preview
+from cards import _share_preview
 from papyrus_content.projection.writers import request_paths_for_key
 
 REDIRECTS_DIRECTORY = support.WEB / "content-redirects"
@@ -139,9 +139,9 @@ def page_images(site) -> dict[str, str]:
     index = support.images(site)
     images: dict[str, str] = {}
     for node in collections.blog:
-        images[f"articles/{node.slug}.html"] = _preview(node, index) or pictogram_og(node) or DEFAULT_COVER
+        images[f"articles/{node.slug}.html"] = _share_preview(node, index) or pictogram_og(node) or DEFAULT_COVER
     for node in collections.platform:
-        images[f"platform/{node.slug}.html"] = _preview(node, index) or DEFAULT_COVER
+        images[f"platform/{node.slug}.html"] = _share_preview(node, index) or DEFAULT_COVER
     for href in _generated_hrefs(collections):  # every generated page but the home page and the tag pages has the default cover
         if href != "index.html" and not href.startswith("tags/"):
             images.setdefault(href, DEFAULT_COVER)

@@ -164,6 +164,7 @@ class ImageIndex:
     by_relpath: dict[str, Path] = field(default_factory=dict)
     by_basename: dict[str, Path] = field(default_factory=dict)
     site_by_name: dict[str, Path] = field(default_factory=dict)
+    share_address_by_source: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def from_sources(cls, sources, *, content_root: Path, site_assets: Path) -> "ImageIndex":

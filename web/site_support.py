@@ -10,11 +10,16 @@ import os
 import re
 from pathlib import Path, PurePosixPath
 
+from types import SimpleNamespace
+
+from papyrus_content.renditions import picture_href
+
 import anthus_dom as dom
 import anthus_urls as urls
 from anthus_content import Collections, ContentNode, ImageIndex, _slugify
 from solution_sites import is_external, is_folded
 
+SHARE_IMAGE_WIDTH = 1200
 WEB = Path(os.environ.get("PAPYRUS_SITE_STATIC_DIR") or Path(__file__).resolve().parent)
 CONTENT_ROOT = Path(os.environ.get("ANTHUS_BUILD_DIR", "/tmp/build")) / "content-root-projector"
 SITE_ASSETS = WEB / "assets" / "site"
@@ -56,6 +61,11 @@ def images(site) -> ImageIndex:
     def build() -> ImageIndex:
         records = site.rendition_records()
         index = ImageIndex.from_sources([record["source"] for record in records], content_root=CONTENT_ROOT, site_assets=SITE_ASSETS)
+        share_pipeline = SimpleNamespace(fallback_width=SHARE_IMAGE_WIDTH)
+        for record in records:
+            href = picture_href(record, record["source"], share_pipeline)
+            if href:
+                index.share_address_by_source["/assets/content/" + record["source"]] = "/" + href
         dom.set_asset_roots({"/assets/content/": CONTENT_ROOT, "/assets/site/": SITE_ASSETS})
         dom._DIMENSION_CACHE.update({"/assets/content/" + record["source"]: tuple(record["size"]) for record in records if record["size"]})
         return index

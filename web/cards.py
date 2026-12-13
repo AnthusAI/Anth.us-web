@@ -54,6 +54,14 @@ def stored_picture_address(address: str) -> str:
     return address
 
 
+def _share_preview(node: ContentNode, images: ImageIndex) -> str | None:
+    """The item's preview picture as a social-share address: a rendition the site serves, never a local build path."""
+    address = _preview(node, images)
+    if not address:
+        return None
+    return images.share_address_by_source.get(address) or stored_picture_address(address)
+
+
 def _fm(node: ContentNode, key: str) -> str:
     value = node.front_matter.get(key)
     return "" if value in (None, "") else str(value)
