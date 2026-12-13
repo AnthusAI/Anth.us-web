@@ -20,6 +20,30 @@
         "base": "platform",
         "label": "Platform",
         "listingPage": false
+      },
+      "agent-security": {
+        "base": "articles",
+        "label": "Articles",
+        "listingPage": false,
+        "sort": "date"
+      },
+      "agent-engineering": {
+        "base": "articles",
+        "label": "Articles",
+        "listingPage": false,
+        "sort": "date"
+      },
+      "models-and-evaluation": {
+        "base": "articles",
+        "label": "Articles",
+        "listingPage": false,
+        "sort": "date"
+      },
+      "work-and-judgment": {
+        "base": "articles",
+        "label": "Articles",
+        "listingPage": false,
+        "sort": "date"
       }
     }
   },
@@ -68,7 +92,10 @@
     ]
   },
   "feeds": {
-    "formats": ["rss", "atom"],
+    "formats": [
+      "rss",
+      "atom"
+    ],
     "count": 30,
     "title": "Anthus"
   },
@@ -99,7 +126,11 @@
     ],
     "tagSelect": {
       "sections": [
-        "articles"
+        "articles",
+        "agent-security",
+        "agent-engineering",
+        "models-and-evaluation",
+        "work-and-judgment"
       ]
     },
     "tagPageSize": 0,
@@ -135,7 +166,11 @@
       "label": "Articles",
       "select": {
         "sections": [
-          "articles"
+          "articles",
+          "agent-security",
+          "agent-engineering",
+          "models-and-evaluation",
+          "work-and-judgment"
         ],
         "notTags": [
           "solutions",
@@ -153,7 +188,11 @@
       "label": "Posts",
       "select": {
         "sections": [
-          "articles"
+          "articles",
+          "agent-security",
+          "agent-engineering",
+          "models-and-evaluation",
+          "work-and-judgment"
         ],
         "tags": [
           "posts"
@@ -170,7 +209,11 @@
       "label": "Reading List",
       "select": {
         "sections": [
-          "articles"
+          "articles",
+          "agent-security",
+          "agent-engineering",
+          "models-and-evaluation",
+          "work-and-judgment"
         ],
         "tags": [
           "reading"
@@ -188,7 +231,11 @@
       "label": "Research",
       "select": {
         "sections": [
-          "articles"
+          "articles",
+          "agent-security",
+          "agent-engineering",
+          "models-and-evaluation",
+          "work-and-judgment"
         ],
         "tags": [
           "research"
