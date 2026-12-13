@@ -40,6 +40,20 @@ def _preview(node: ContentNode, images: ImageIndex) -> str | None:
     return images.resolve_path(str(raw), relative_to=node.source)
 
 
+CONTENT_ADDRESS_PREFIX = "/assets/content/"
+
+
+def stored_picture_address(address: str) -> str:
+    """The address as the engine's card-picture rewrite recognises it: the stored path, from the site root.
+
+    The engine keeps whatever precedes a stored path when it swaps in the rendition, so the "/assets/content/" prefix of the
+    local build tree would survive into the live address, where nothing is served.
+    """
+    if address.startswith(CONTENT_ADDRESS_PREFIX):
+        return "/" + address[len(CONTENT_ADDRESS_PREFIX):]
+    return address
+
+
 def _fm(node: ContentNode, key: str) -> str:
     value = node.front_matter.get(key)
     return "" if value in (None, "") else str(value)
@@ -93,7 +107,7 @@ def _card_visual(node: ContentNode, images: ImageIndex | None, eager: bool = Fal
         load = "eager" if eager else "lazy"
         decode = "" if draft else ' decoding="async"'  # draft cards are revealed late: decode synchronously
         return (
-            f'<div class="acard__vis{fit}"><img src="{_esc(src)}" alt="" loading="{load}"{decode}{dims}></div>'
+            f'<div class="acard__vis{fit}"><img src="{_esc(stored_picture_address(src))}" alt="" loading="{load}"{decode}{dims}></div>'
         )
     letter = next((c for c in node.title if c.isalnum()), "A").upper()
     return f'<div class="acard__vis acard__vis--letter" aria-hidden="true"><span>{escape(letter)}</span></div>'
