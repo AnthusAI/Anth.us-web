@@ -41,7 +41,7 @@ def page_head(head, page):
     if page.kind == "item" and entry is not None:
         node = support.node_of(page.site, entry.summary)
         images = support.images(page.site)
-        preview = cards._preview(node, images) or links.pictogram_og(node) if node.rel_dir != "platform" else cards._preview(node, images)
+        preview = cards._share_preview(node, images) or links.pictogram_og(node) if node.rel_dir != "platform" else cards._share_preview(node, images)
         published = node.published and node.rel_dir != "platform"
         return dataclasses.replace(
             head,
