@@ -1,4 +1,5 @@
 """Items that live on their own site emit no page from the projector (full or incremental)."""
+import re
 import unittest
 from types import SimpleNamespace
 
@@ -26,11 +27,11 @@ class ExternalSolutionItems(unittest.TestCase):
         self.assertTrue(hooks.item_filter(summary("articles", "x")))
 
     def test_the_projected_item_pages_follow_the_filter(self):
-        files = support.project_fixture().files
+        projection = support.project_fixture()
         for slug in EXTERNAL_SITES:
-            self.assertNotIn(f"platform/{slug}/index.html", files, slug)
-        self.assertIn("platform/biblicus/index.html", files)
-        self.assertIn("articles/plain-article/index.html", files)
+            self.assertFalse(projection.has_page(f"/platform/{slug}/"), slug)
+        self.assertTrue(projection.has_page("/platform/biblicus/"))
+        self.assertTrue(projection.has_page("/articles/plain-article/"))
 
     def test_an_incremental_projection_of_one_of_them_writes_no_page(self):
         import tempfile
@@ -43,7 +44,7 @@ class ExternalSolutionItems(unittest.TestCase):
         self.assertTrue(report.ok, report.errors)
         self.assertFalse([key for key in report.written if "platform/primus/" in key])
         report = project(context, "file:platform/biblicus.md")
-        self.assertIn("platform/biblicus/index.html", report.written)
+        self.assertTrue([key for key in report.written if re.fullmatch(r"platform/[0-9a-f]{8}/index\.html", key)])  # a Story page is stored at its id
 
 
 if __name__ == "__main__":

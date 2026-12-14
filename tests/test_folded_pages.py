@@ -72,7 +72,7 @@ class ProjectedFoldedPages(unittest.TestCase):
         self.assertNotIn("articles/ticket-driver/index.html", files)
         self.assertNotIn("articles/paytronix/index.html", files)
         self.assertNotIn("articles/Paytronix/index.html", files)
-        self.assertIn("articles/venue-driver/index.html", files)
+        self.assertTrue(self.projection.has_page("/articles/venue-driver/"))
 
     def test_they_are_in_no_listing_tag_page_sitemap_or_search_data(self):
         projection = self.projection

@@ -619,7 +619,6 @@ class ArticleHeading:
     authors_html: str = ""
     assistants_html: str = ""
     repository: str = ""
-    draft: bool = False
     tags: tuple[str, ...] = ()
     dek: str = ""
     pictogram_html: str = ""
@@ -654,14 +653,9 @@ class ArticleHeading:
                 f'<a href="{html.escape(self.repository, quote=True)}" target="_blank" '
                 f'rel="noopener noreferrer">{html.escape(label)}</a></div>'
             )
-        heading = '<div class="heading">' + "".join(parts) + "</div>"
-        if self.draft:
-            # `.draft-overlay` must be the article's first child.
-            heading = (
-                '<div class="draft-overlay"><h1 class="draft-overlay-text">DRAFT'
-                "</h1></div>" + heading
-            )
-        return heading
+        # No DRAFT marker here, ever: the heading is the live page's. An unpublished Story's preview is drawn and marked by the engine
+        # (PPY-afcd94), and what may publish is the publish rule's to decide, not a front-matter state read at render time.
+        return '<div class="heading">' + "".join(parts) + "</div>"
 
 
 # Papyrus core's page-actions markup (agent accessibility); web/css/site-theme.css styles every one of these.
@@ -765,8 +759,7 @@ def node_pictogram(node) -> str | None:
 
 
 def _dek(node) -> str:
-    text = node.excerpt_text.strip()
-    return text if 0 < len(text) <= 320 else ""
+    return node.dek_text.strip()
 
 
 def _pictogram_html(node) -> str:
@@ -794,6 +787,8 @@ def article_heading(node) -> ArticleHeading:
     authors_html = (
         '<span class="byline">by </span>' + _joined(authors, "author") if authors else ""
     )
+    if not authors_html and getattr(node, "byline_text", ""):
+        authors_html = f'<span class="byline">{html.escape(node.byline_text)}</span>'
     assistants_html = (
         '<span class="byline">with assistance from </span>'
         + _joined(assistants, "assistant")
@@ -806,7 +801,6 @@ def article_heading(node) -> ArticleHeading:
         authors_html=authors_html,
         assistants_html=assistants_html,
         repository=str(front.get("repository") or ""),
-        draft=not node.published,
         tags=tuple(t for t in node.tags if t != "featured"),
         dek=_dek(node),
         pictogram_html=_pictogram_html(node),

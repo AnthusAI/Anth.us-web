@@ -34,7 +34,7 @@ def platform_href(node: ContentNode) -> str:
 
 def _preview(node: ContentNode, images: ImageIndex) -> str | None:
     """The item's preview image path (listing visual and social-share image)."""
-    raw = node.front_matter.get("preview_image")
+    raw = node.preview_image
     if not raw:
         return None
     return images.resolve_path(str(raw), relative_to=node.source)
@@ -148,10 +148,10 @@ def _text_card(
     if draft:
         meta = '<span class="pill pill--draft">DRAFT</span>' + meta
     nofollow = ' rel="nofollow"' if draft else ""
-    title = (node.excerpt_text.strip() or node.title) if headline else node.title
+    title = (node.blurb_text.strip() or node.title) if headline else node.title
     target = str(node.front_matter.get("external_url") or blog_href(node))
     heading = f'<h3><a href="{_esc(target)}"{nofollow}>{escape(title)}</a></h3>' if link else f"<h3>{escape(title)}</h3>"
-    excerpt = "" if headline else f'<p class="acard__ex">{escape(node.excerpt_text)}</p>'
+    excerpt = "" if headline else f'<p class="acard__ex">{escape(node.blurb_text)}</p>'
     repository = _fm(node, "repository") if code else ""
     extra = ""
     if repository:
