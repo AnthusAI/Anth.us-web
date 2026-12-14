@@ -4,7 +4,7 @@ import anthus_dom
 import support
 
 MARKUS_SITE = "https://markus.anth.us/"
-FLAGSHIP_NAMES = ["Cyclotron", "Chatticus", "Papyrus", "Babulus"]
+FLAGSHIP_NAMES = ["Papyrus", "Cyclotron", "Chatticus", "Babulus"]
 
 
 def homepage():

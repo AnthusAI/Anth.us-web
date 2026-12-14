@@ -1,11 +1,11 @@
-"""The featured solutions are Cyclotron, Chatticus, Papyrus and Babulus, in that order, everywhere they are listed."""
+"""The featured solutions are Papyrus, Cyclotron, Chatticus and Babulus, in that order, everywhere they are listed."""
 import re
 
 import anthus_dom
 import site_blocks
 import support
 
-FEATURED_SOLUTION_NAMES = ["Cyclotron", "Chatticus", "Papyrus", "Babulus"]
+FEATURED_SOLUTION_NAMES = ["Papyrus", "Cyclotron", "Chatticus", "Babulus"]
 
 
 def footer(html):

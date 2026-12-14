@@ -40,7 +40,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import arcade_pictograms
-import product_availability_labels
 import solution_marks
 from solution_sites import EXTERNAL_SITES
 
@@ -155,13 +154,13 @@ def _brand(*, home_current: bool, lockup_href: str, lockup_label: str, lockup_cu
 
 #: The four flagship in-house solutions, always in this order: (name, site, one-liner, pictogram, anth.us page).
 PRODUCTS = (
+    ("Papyrus", "https://p.apyr.us",
+     "An automated newsroom: agents watch your beat, research and draft, and your editors decide what publishes.",
+     "newsroom", None),
     ("Cyclotron", "https://cyclotron.anth.us", "One AI decision that learns from your team’s corrections.",
      "self-aligning", None),
     ("Chatticus", EXTERNAL_SITES["chatticus"], "Shared rooms where people and bots work together, with approvals.",
      "chat-room", None),
-    ("Papyrus", "https://p.apyr.us",
-     "An automated newsroom: agents watch your beat, research and draft, and your editors decide what publishes.",
-     "newsroom", None),
     ("Babulus", EXTERNAL_SITES["babulus"],
      "An agent-driven video broadcaster: scripts, voiceover and motion graphics, exported as portable VideoML.",
      "page-audio", None),
@@ -256,7 +255,6 @@ def _footer_html(note: str = "") -> str:
     products = "".join(
         '<li class="site-footer__product">'
         f'<a class="site-footer__pname" href="{html.escape(url, quote=True)}" rel="noopener">{html.escape(name)}{solution_marks.mark(name)}</a>'
-        f"{product_availability_labels.availability_chip_markup(name)}"
         f"<p>{html.escape(line)}</p>"
         + (f'<a class="site-footer__also" href="{page}">On anth.us</a>' if page else "")
         + "</li>"
@@ -264,7 +262,7 @@ def _footer_html(note: str = "") -> str:
     )
     noopener = ' rel="noopener"'
     supporting = "".join(
-        f'<li><a href="{html.escape(href, quote=True)}"{noopener if ext else ""}>{html.escape(name)}</a>{product_availability_labels.availability_chip_markup(name)}</li>'
+        f'<li><a href="{html.escape(href, quote=True)}"{noopener if ext else ""}>{html.escape(name)}</a></li>'
         for name, href, _line, ext in SUPPORTING
     )
     return (
