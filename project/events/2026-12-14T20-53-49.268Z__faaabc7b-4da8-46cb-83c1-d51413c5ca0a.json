@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "faaabc7b-4da8-46cb-83c1-d51413c5ca0a",
+  "issue_id": "anthus-web-c479b467-5144-4898-8a9e-95c718e88439",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-14T20:53:49.268Z",
+  "actor_id": "home",
+  "payload": {
+    "title": "Live article page says DRAFT and index cards lose the cover, date, blurb and byline for a Papyrus-native Story",
+    "description": "Root cause: web/ reads only Gatsby-era front matter (state, date, excerpt, preview_image, authors). The first Papyrus-native Story (blurb, dek, image, no state) therefore drew the Anth.us DRAFT overlay (draft = not state==published), the first-letter card tile, empty date and blurb, and no byline. Fix: ContentNode understands Papyrus keys (no state means published; blurb/dek/image/coverImage; published_at date; standard byline 'By various bots [and X]' as MoM). The DRAFT overlay is removed: the engine draws the draft preview overlay (PPY-afcd94). Legacy state: draft hidden ?drafts listing left as is pending Ryan. Gherkin in tests/test_papyrus_native_fields.py.",
+    "issue_type": "bug",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": null,
+    "labels": []
+  }
+}
