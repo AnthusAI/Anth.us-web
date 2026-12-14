@@ -48,14 +48,13 @@ class ProjectedExternalSolutionSites(unittest.TestCase):
         cls.projection = support.project_fixture()
 
     def test_the_projection_has_no_page_for_them_but_biblicus_keeps_its_page(self):
-        files = self.projection.files
         for slug in EXTERNAL_SITES:
-            self.assertNotIn(f"platform/{slug}/index.html", files, slug)
-        self.assertIn("platform/biblicus/index.html", files)
+            self.assertFalse(self.projection.has_page(f"/platform/{slug}/"), slug)
+        self.assertTrue(self.projection.has_page("/platform/biblicus/"))
         sitemap = self.projection.text("sitemap-0.xml")
         for slug in EXTERNAL_SITES:
-            self.assertNotIn(f"/platform/{slug}/", sitemap)
-        self.assertIn("/platform/biblicus/", sitemap)
+            self.assertNotIn(f"/{slug}/", sitemap)
+        self.assertIn(self.projection.address("/platform/biblicus/"), sitemap)
 
     def test_links_to_the_old_pages_point_at_the_site_in_a_projected_article(self):
         anchors = support.anchors(self.projection.main("/articles/call-criteria/"))

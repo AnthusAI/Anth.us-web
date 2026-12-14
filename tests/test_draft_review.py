@@ -91,7 +91,7 @@ class ProjectedDrafts(unittest.TestCase):
         for key in ("sitemap-0.xml", "_data/search-index.json", "_data/latest.json"):
             self.assertNotIn("draft-article", self.production.text(key), key)
         self.assertNotIn("/articles/draft-article/", self.production.text("sitemap-0.xml"))
-        self.assertIn("/articles/plain-article/", self.production.text("sitemap-0.xml"))
+        self.assertIn(self.production.address("/articles/plain-article/"), self.production.text("sitemap-0.xml"))
         self.assertEqual({entry.get("title") for entry in json.loads(self.production.text("_data/search-index.json"))} & {"Hidden Draft"}, set())
 
     def test_a_guarded_page_is_noindex_draft_or_not(self):

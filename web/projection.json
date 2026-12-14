@@ -9,6 +9,7 @@
   },
   "urls": {
     "style": "directory",
+    "storyAddress": "id",
     "sections": {
       "articles": {
         "base": "articles",
@@ -273,7 +274,9 @@
       "reject_label": "Reject all"
     }
   },
-  "citations": true,
+  "citations": {
+    "inline": "author-date"
+  },
   "hooks": "hooks.py",
   "static": {
     "copy": [

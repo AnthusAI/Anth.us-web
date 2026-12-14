@@ -152,14 +152,33 @@ class Projection:
     def text(self, key: str) -> str:
         return self.files[key].decode("utf-8")
 
+    def _key(self, path: str) -> str:
+        """The page key of a site path. A Story is addressed by id (``/articles/<id>/<slug>/``, stored at ``articles/<id>/index.html``),
+        so a Story named by ``/<base>/<slug>/`` is found by the canonical link its id page carries."""
+        key = path.strip("/") + "/index.html" if path.strip("/") else "index.html"
+        if key in self.files:
+            return key
+        parts = path.strip("/").split("/")
+        if len(parts) == 2:
+            base, slug = parts
+            tail = f"/{slug}/"
+            for candidate in self.files:
+                found = re.fullmatch(rf"{re.escape(base)}/[0-9a-f]{{8}}/index\.html", candidate)
+                if found and re.search(rf'<link rel="canonical" href="[^"]*/{re.escape(base)}/[0-9a-f]{{8}}{re.escape(tail)}"', self.text(candidate)):
+                    return candidate
+        return key
+
     def page(self, path: str) -> str:
         """The HTML of a site path such as ``/about/`` or ``/``."""
-        key = path.strip("/") + "/index.html" if path.strip("/") else "index.html"
-        return self.text(key)
+        return self.text(self._key(path))
+
+    def address(self, path: str) -> str:
+        """The site path a page is addressed by: ``/articles/<id>/<slug>/`` for the Story that ``/articles/<slug>/`` names, read from its canonical link."""
+        found = re.search(r'<link rel="canonical" href="(?:https?://[^/"]+)?(/[^"]*)"', self.page(path))
+        return found.group(1) if found else path
 
     def has_page(self, path: str) -> bool:
-        key = path.strip("/") + "/index.html" if path.strip("/") else "index.html"
-        return key in self.files
+        return self._key(path) in self.files
 
     def main(self, path: str) -> str:
         html = self.page(path)

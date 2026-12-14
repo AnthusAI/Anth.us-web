@@ -83,7 +83,7 @@ class ProjectedOutput(unittest.TestCase):
         for path in ("/about/", "/articles/plain-article/", "/articles/draft-article/", "/"):
             head = self.head(self.guarded.page(path))
             self.assertIn('<meta name="robots" content="noindex, nofollow">', head, path)
-            self.assertIn(f'href="{STAGING}{path}"', head, path)
+            self.assertIn(f'href="{STAGING}{self.guarded.address(path)}"', head, path)
             self.assertNotIn("https://anth.us", head, path)
             self.assertNotIn("googletagmanager", head, path)
             self.assertNotIn("gtag(", self.guarded.page(path), path)
