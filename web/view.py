@@ -47,7 +47,7 @@ def page_head(head, page):
             head,
             title=templated(entry.title),
             headline=node.title,
-            description=node.excerpt_text or SITE_DESCRIPTION,
+            description=node.blurb_text or SITE_DESCRIPTION,
             image=preview or links.DEFAULT_COVER,
             og_type="article" if published else "website",
             json_ld_type="Article" if published else None,

@@ -42,6 +42,8 @@ class ContentNode:
     source: Path
     front_matter: dict
     rel_dir: str  # "", "posts", "solutions", "platform"
+    #: When the CMS first published the Story: the date of one whose front matter has no `date:`.
+    published_at: str = ""
 
     @property
     def authored_slug(self) -> str:
@@ -69,7 +71,9 @@ class ContentNode:
 
     @property
     def published(self) -> bool:
-        return self.state == "published"
+        """Published unless the front matter says otherwise. A Story the CMS projects has no `state:` key (only the Gatsby-era files had one),
+        and the projector never hands this site a Story that is not published, so only an explicit state other than `published` is not."""
+        return self.state in ("", "published")
 
     @property
     def draft(self) -> bool:
@@ -84,12 +88,30 @@ class ContentNode:
         )
 
     @property
-    def excerpt_text(self) -> str:
-        return html_to_text(self.front_matter.get("excerpt"))
+    def blurb_text(self) -> str:
+        """The standalone summary for cards, index pages and the page description: `blurb` (Papyrus), else the Gatsby-era `excerpt`."""
+        return html_to_text(self.front_matter.get("blurb") or self.front_matter.get("excerpt"))
+
+    @property
+    def dek_text(self) -> str:
+        """The subtitle read on the article page, flowing with the headline: `dek` (Papyrus), else the Gatsby-era `excerpt` when it is short.
+        Never the blurb: the two are different on purpose."""
+        explicit = html_to_text(self.front_matter.get("dek"))
+        if explicit:
+            return explicit
+        legacy = html_to_text(self.front_matter.get("excerpt")).strip()
+        return legacy if 0 < len(legacy) <= 320 else ""
+
+    @property
+    def preview_image(self) -> str:
+        """The listing and share image: `preview_image` (Gatsby), else the Story's cover (`image`, else `coverImage.srcPath`)."""
+        cover = self.front_matter.get("coverImage")
+        cover_path = cover.get("srcPath") if isinstance(cover, dict) else None
+        return str(self.front_matter.get("preview_image") or self.front_matter.get("image") or cover_path or "").strip()
 
     @property
     def date_raw(self) -> str:
-        return str(self.front_matter.get("date") or "").strip()
+        return str(self.front_matter.get("date") or self.published_at or "").strip()
 
     @property
     def date(self) -> datetime:
@@ -115,6 +137,11 @@ class ContentNode:
         return parsed.strftime("%B %Y") if parsed != datetime.min else self.date_raw
 
     @property
+    def byline_text(self) -> str:
+        """The byline of a Papyrus-native Story (see :func:`papyrus_byline`); empty for one that carries the Gatsby-era `authors:` list."""
+        return "" if self.author_names else papyrus_byline(self.front_matter)
+
+    @property
     def author_names(self) -> list[str]:
         """Plain-text author names (the authored values may carry markup)."""
         return [
@@ -122,6 +149,28 @@ class ContentNode:
             for entry in (self.front_matter.get("authors") or [])
             if isinstance(entry, dict) and entry.get("author")
         ]
+
+
+#: What a Story's `author` may say when it means "the bots wrote this", and the `drafting.by` values that mean the same (Machines on Machines' rule).
+MACHINE_AUTHOR_LABELS = ("ai", "bot", "bots", "various bots", "agent", "agents")
+AGENT_DRAFTERS = ("agent", "ai")
+
+
+def papyrus_byline(front: dict) -> str:
+    """The standard Papyrus byline of a Story that has no Gatsby-era `authors:` list, from its front matter (the keys the engine reads: `author`/`authors`,
+    `drafting: {by}` and `approval`): "By various bots" when the bots drafted it, "... and <name>" for an approving editor or a named person, "By <name>"
+    for a Story only people wrote. Same rule as Machines on Machines' `byline` hook. Empty when the front matter says nothing about who made it."""
+    from papyrus_content.authors import author_names
+
+    names = [name for name in author_names(front.get("authors", front.get("author"))) if name.strip().lower() not in MACHINE_AUTHOR_LABELS]
+    drafting = front.get("drafting") if isinstance(front.get("drafting"), dict) else {}
+    approval = front.get("approval") if isinstance(front.get("approval"), dict) else {}
+    if names and str(drafting.get("by", "")).lower() not in AGENT_DRAFTERS:
+        return "By " + ", ".join(names)
+    people = [str(approval.get("by") or "an editor")] if approval.get("status") == "approved" else []
+    people += [name for name in names if name not in people]
+    joined = people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1] if people else ""
+    return "By various bots" + (f" and {joined}" if joined else "")
 
 
 def parse_date(raw: str) -> datetime:

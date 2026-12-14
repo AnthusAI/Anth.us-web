@@ -33,7 +33,10 @@ def node_for(summary) -> ContentNode:
     relative_directory = "platform" if summary.section == "platform" else ""
     relative = f"platform/{stem}.mdx" if relative_directory else f"{stem}.mdx"
     slug = _slugify(str(summary.front_matter.get("slug") or "").strip() or stem)
-    return ContentNode(slug=slug, source=CONTENT_ROOT / relative, front_matter=summary.front_matter, rel_dir=relative_directory)
+    return ContentNode(
+        slug=slug, source=CONTENT_ROOT / relative, front_matter=summary.front_matter, rel_dir=relative_directory,
+        published_at=str(getattr(summary, "published_at", "") or ""),
+    )
 
 
 def lives_elsewhere(summary) -> bool:

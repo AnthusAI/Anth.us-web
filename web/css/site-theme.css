@@ -576,12 +576,6 @@ article .heading .byline { opacity: 0.8; }
 article .heading a { color: var(--pink-deep); }
 article .heading .assistants { opacity: 0.8; }
 
-/* Draft watermark: a quiet hatch instead of the old giant glyph. */
-.draft-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--pink) 7%, transparent) 0 12px, transparent 12px 24px); }
-.draft-overlay-text { position: absolute; top: 1rem; right: 0; margin: 0 !important; font-family: var(--font-label); font-size: 1.4rem !important; letter-spacing: 0.2em; color: var(--pink-deep); }
-.draft-overlay-text::after { content: " \2014 DRAFT, NOT FINAL"; display: none; }
-
 /* Links inside prose get a steady underline. */
 .page article p a, .page article li a, .page article td a, .page article blockquote a { text-decoration: underline; text-decoration-thickness: 1px; }
 
