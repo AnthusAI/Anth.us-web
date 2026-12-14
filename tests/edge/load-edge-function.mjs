@@ -7,11 +7,17 @@ const REPOSITORY = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const EDGE_DIRECTORY = resolve(REPOSITORY, "infra/edge");
 const PAPYRUS_INFRA = resolve(REPOSITORY, "node_modules/@anthusai/papyrus/bin/papyrus-infra.mjs");
 
+/** The viewer-response function is Papyrus core's standard one, from the pinned package. */
+export function viewerResponseSource() {
+  return readFileSync(resolve(REPOSITORY, "node_modules/@anthusai/papyrus/amplify/publication/markdown-content-type.js"), "utf8");
+}
+
 /** The viewer-request function is Papyrus core's, with the rules of web/projection.json compiled in. */
 function edgeFunctionSource(fileName) {
   if (fileName === "viewer-request.js") {
     return execFileSync("node", [PAPYRUS_INFRA, "compile-edge-function", "--static-dir", resolve(REPOSITORY, "web")], { encoding: "utf8" });
   }
+  if (fileName === "viewer-response.js") return viewerResponseSource();
   return readFileSync(resolve(EDGE_DIRECTORY, fileName), "utf8");
 }
 
