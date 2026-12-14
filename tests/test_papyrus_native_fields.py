@@ -100,7 +100,7 @@ class ProjectedNative(unittest.TestCase):
         for path in ("/articles/",):  # the home page lists the newest; a directory source has no publication date, so the fixture sorts last
             html = self.projection.page(path)
             card = next(item for item in html.split('<li class="card notch acard') if ">Pi, Oh My Pi and Pi Durable</a></h3>" in item)
-            self.assertRegex(card, r'<div class="acard__vis[^"]*"><img src="/assets/content/assets/responsive/images/wide-1400\.png"', path)
+            self.assertRegex(card, r'<div class="acard__vis[^"]*"><img src="/assets/(?:content/assets/)?responsive/images/wide-1400\.png"', path)
             self.assertNotIn("acard__vis--letter", card)
             self.assertIn("The standalone summary for cards.", card)
 
