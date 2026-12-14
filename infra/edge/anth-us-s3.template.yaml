@@ -31,7 +31,7 @@ Resources:
       Name: !Sub '${AWS::StackName}-viewer-response'
       AutoPublish: true
       FunctionConfig:
-        Comment: cache-control and content-type values of the previous host
+        Comment: Markdown twins shown in a browser (standard Papyrus function)
         Runtime: cloudfront-js-2.0
       FunctionCode: |
 {{VIEWER_RESPONSE}}
