@@ -26,9 +26,10 @@ def primus_proof_section_html(homepage_html):
 
 
 def test_homepage_has_a_primus_credibility_section_linking_to_the_case_study():
-    for html in (homepage(), empty_homepage()):
+    projection = support.project_fixture()
+    for html, link in ((homepage(), projection.address("/articles/call-criteria/")), (empty_homepage(), "/articles/call-criteria/")):
         section = primus_proof_section_html(html)
-        assert 'href="/articles/call-criteria/"' in section
+        assert f'href="{link}"' in section
         assert 'href="https://primus.anth.us" rel="noopener"' in section
         assert "operated it for them for years" in section
         assert "Built and run for years" in section

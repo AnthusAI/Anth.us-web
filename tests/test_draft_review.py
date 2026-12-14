@@ -66,7 +66,7 @@ class ProjectedDrafts(unittest.TestCase):
         self.assertIn("Hidden Draft", drafts)
         self.assertIn("DRAFT</span>", drafts)
         self.assertIn('rel="nofollow"', drafts)
-        self.assertIn('href="/articles/draft-article/"', drafts)
+        self.assertIn(f'href="{self.production.address("/articles/draft-article/")}"', drafts)
         self.assertEqual(page.count("Hidden Draft"), 1)  # once, in the hidden section
 
     def test_the_drafts_script_ships_and_loads_on_every_page(self):

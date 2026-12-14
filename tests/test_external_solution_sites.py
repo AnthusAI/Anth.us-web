@@ -68,7 +68,7 @@ class ProjectedExternalSolutionSites(unittest.TestCase):
         lines = self.projection.main("/platform/")
         self.assertNotIn('href="/platform/primus/"', lines)
         self.assertNotIn('href="/platform/kanbus/"', lines)
-        self.assertIn('href="/platform/biblicus/"', lines)
+        self.assertIn(f'href="{self.projection.address("/platform/biblicus/")}"', lines)
 
 
 if __name__ == "__main__":
