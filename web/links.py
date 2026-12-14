@@ -49,6 +49,17 @@ class UrlMap:
         self.urls = urls.SiteUrls.from_collections(collections, pages=pages, posts_per_page=POSTS_PER_PAGE)
         self.urls.add_content_redirect_stubs(REDIRECTS_DIRECTORY)
         self.unresolved: dict[str, int] = {}
+        #: Papyrus page href ("articles/<slug>.html") -> the address the projector names that Story by (``/<base>/<id>/<slug>/``).
+        self.story_urls: dict[str, str] = {}
+
+    def use_entries(self, entries) -> None:
+        """Take every Story's address from the projector's own entries (``entry.url``), so no link to a Story is built from its slug."""
+        for entry in entries:
+            if not entry.url or entry.summary is None:
+                continue
+            node = support.node_of(self.site, entry.summary)
+            base = "platform" if entry.summary.section == "platform" else "articles"
+            self.story_urls[f"{base}/{node.slug}.html"] = entry.url
 
     def fingerprint(self) -> str:
         fields = {name: (sorted(value) if isinstance(value, set) else value) for name, value in vars(self.urls).items()}
@@ -74,7 +85,7 @@ class UrlMap:
             return external + "/"
         href = self.urls.resolve(absolute)
         if href is not None:
-            return urls.page_url(href) + sep + tail
+            return getattr(self, "story_urls", {}).get(href, urls.page_url(href)) + sep + tail
         if absolute != "/":
             self.unresolved[path] = self.unresolved.get(path, 0) + 1
         return url

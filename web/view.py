@@ -107,6 +107,7 @@ def main(page) -> str:
 
 def finish(html: str, page) -> str:
     mapping = links.url_map(page.site)
+    mapping.use_entries([*page.entries, *(page.listing.drafts if page.listing else ())])
     html = mapping.rewrite(html, base_dir=support.page_directory(page.path))
     html = html.replace('<body class="">', "<body>", 1)
     html = _CELL_ALIGN.sub(r"<\1>", html)

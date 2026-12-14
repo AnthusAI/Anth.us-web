@@ -108,7 +108,8 @@ class FixedPageSet(unittest.TestCase):
         html = self.projection.text("404.html")
         self.assertIn("<main", html)
         self.assertIn('<footer class="site-footer"', html)
-        self.assertEqual(html, self.empty.text("404.html"))  # it depends on no content
+        ids = lambda text: re.sub(r"/[0-9a-f]{8}/", "/", text)  # a Story's link names its id; a site with no Stories has none
+        self.assertEqual(ids(html), ids(self.empty.text("404.html")))  # it depends on no content
 
 
 if __name__ == "__main__":
