@@ -680,6 +680,10 @@ PAGE_ACTION_CLASSES = frozenset(
 CONSENT_BANNER_CLASSES = frozenset({"papyrus-consent", "papyrus-consent-actions", "papyrus-consent-choice"})
 
 
+#: The external-link icon and its spoken note: Papyrus draws every link that leaves the site with them and ships their style (`css/papyrus-links.css`, linked on every page).
+EXTERNAL_LINK_CLASSES = frozenset({"papyrus-external-icon", "papyrus-external-note", "home-page-icon"})
+
+
 def assert_no_markus_classes(html_text: str, where: str) -> None:
     """Guard: a `markus-*` class in the output is an unstyled element.
 
@@ -691,7 +695,7 @@ def assert_no_markus_classes(html_text: str, where: str) -> None:
         {
             value
             for value in re.findall(r'class="([^"]*(?:markus|papyrus)-[^"]*)"', html_text)
-            if not set(value.split()) <= (PAGE_ACTION_CLASSES | CONSENT_BANNER_CLASSES)
+            if not set(value.split()) <= (PAGE_ACTION_CLASSES | CONSENT_BANNER_CLASSES | EXTERNAL_LINK_CLASSES)
         }
     )
     if leaked:

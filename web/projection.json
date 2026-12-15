@@ -274,9 +274,7 @@
       "reject_label": "Reject all"
     }
   },
-  "citations": {
-    "inline": "author-date"
-  },
+  "citations": true,
   "hooks": "hooks.py",
   "static": {
     "copy": [

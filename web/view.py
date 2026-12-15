@@ -11,6 +11,7 @@ import cards
 import listings
 import site_support as support
 import links
+from papyrus_content.markus_renderer.external_links import mark_outside_links, own_hosts
 from papyrus_content.markus_renderer.images import FADE_IN_SCRIPT
 from papyrus_content.projection.standard.markdown import md_path
 from papyrus_content.projection.standard.page_actions import render_page_actions
@@ -105,10 +106,22 @@ def main(page) -> str:
 # ------------------------------------------------------------------ finish
 
 
+_ARTICLE = re.compile(r"<article\b.*</article>", re.S)
+
+
+def _mark_outside_links_in_article(html: str, page) -> str:
+    """The links of the article's text that the URL map turned into outside addresses (a solution's own site) end with Papyrus's external-link icon, as every outside link in an article does.
+    Only the article: the footer, the navigation and the cards are not article links."""
+    own = own_hosts(page.environment.origin, page.settings.identity.production_url)
+    return _ARTICLE.sub(lambda found: mark_outside_links(found.group(0), own), html, count=1)
+
+
 def finish(html: str, page) -> str:
     mapping = links.url_map(page.site)
     mapping.use_entries([*page.entries, *(page.listing.drafts if page.listing else ())])
     html = mapping.rewrite(html, base_dir=support.page_directory(page.path))
+    if page.kind == "item":
+        html = _mark_outside_links_in_article(html, page)
     html = html.replace('<body class="">', "<body>", 1)
     html = _CELL_ALIGN.sub(r"<\1>", html)
     if "twitter-tweet" in html and "platform.twitter.com/widgets.js" not in html:
