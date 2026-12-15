@@ -604,6 +604,9 @@ CLASS_MAP = {
     "markus-metric-value": "title",
     "markus-pull-quote--inline": "",
     "markus-pull-quote--primary": "",
+    # The external-link icon and its spoken note keep their names: Papyrus's css/papyrus-links.css styles them on every page.
+    "papyrus-external-icon": "papyrus-external-icon",
+    "papyrus-external-note": "papyrus-external-note",
 }
 
 #: Prefixes dropped when a class token is not in CLASS_MAP.

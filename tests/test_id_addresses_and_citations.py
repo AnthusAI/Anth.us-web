@@ -65,6 +65,8 @@ class NumberedCitations(unittest.TestCase):
         self.assertIn('data-icon="external-link"', link)
         self.assertIn('aria-hidden="true"', link)
         self.assertIn("(opens in a new tab)", link)
+        self.assertIn('<span class="papyrus-external-note">', link)   # the class that hides the note from sight survives the article's class map
+        self.assertIn('class="papyrus-external-icon"', link)
 
     def test_a_citation_with_no_address_is_plain_text_without_an_icon(self):
         entry = re.search(r'<li id="citation-2">(.*?)</li>', self.html).group(1)
