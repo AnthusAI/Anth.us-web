@@ -170,6 +170,9 @@ class Projection:
 
     def page(self, path: str) -> str:
         """The HTML of a site path such as ``/about/`` or ``/``."""
+        return without_tails(self.text(self._key(path)))   # a link's words read whole; `raw_page` keeps the unbreakable icon group
+
+    def raw_page(self, path: str) -> str:
         return self.text(self._key(path))
 
     def address(self, path: str) -> str:
@@ -256,3 +259,11 @@ def store_for_directory(root: Path) -> FakeRenditionStore:
             if not source.startswith(("http", "assets/")) and meta_key(store.pipeline, source) not in store.objects:
                 store.add(source, None if Path(source).suffix.lower() in PASSTHROUGH_SUFFIXES else (1000, 600))
     return store
+
+
+TAIL = re.compile(r'<span class="papyrus-external-tail">(.*?)((?:<span class="papyrus-external-note">.*?</span>)?<svg.*?</svg>)</span>', re.S)
+
+
+def without_tails(html: str) -> str:
+    """The page with the unbreakable group that keeps the external-link icon on its link's last character taken apart, so a test can read a link's words whole."""
+    return TAIL.sub(r"\1\2", html)

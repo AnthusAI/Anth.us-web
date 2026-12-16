@@ -665,12 +665,8 @@ figcaption, .image-caption {
 article img { border: 1px solid var(--line); }
 .page article > p > img { display: block; }
 
-/* Citations */
-.citation { font-size: 0.8em; vertical-align: baseline; font-family: var(--font-mono); }
-.citation::before { content: "["; }
-.citation::after { content: "]"; }
-.citation a { color: var(--pink-deep); text-decoration: none; }
-.citation a:hover { text-decoration: underline; }
+/* Citations: the superscript number, the References heading and the external-link icon are Papyrus's (css/papyrus-links.css); this is only the site's colours and list type. */
+.citation a { color: var(--pink-deep); }
 .citationslist { font-size: 0.92rem; color: var(--ink-2); word-break: break-word; }
 .citationslist li { margin-bottom: 0.9rem; }
 sup { line-height: 0; font-size: 0.75em; }

@@ -63,8 +63,8 @@ def test_primus_is_supporting_technology_not_featured():
     assert "Primus" in supporting_names
     assert "Babulus" not in supporting_names
     row = supporting_row(support.project_fixture().page("/"))
-    assert ">Primus</a>" in row
-    assert ">Auritus</a>" not in row
+    assert re.search(r">Primus(?:<svg[^>]*>.*?</svg>)?</a>", row)   # a link to the product's own site ends with the external-link icon
+    assert "Auritus" not in row
 
 
 def test_every_featured_solution_has_a_description_and_the_ai_solutions_page_shows_it():

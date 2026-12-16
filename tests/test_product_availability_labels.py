@@ -43,9 +43,10 @@ def test_the_footer_lists_the_solutions_in_the_agreed_order():
 
 def test_the_engage_page_labels_the_product_links_it_lists():
     page = support.project_fixture().page("/engage/")
-    assert '<a href="https://p.apyr.us">Papyrus</a>\n<span class="availability-chip">Early access</span>' in page
-    assert re.search(r'<a href="https://primus.anth.us">Primus</a>\s*<span class="availability-chip">Early access</span>', page)
-    assert re.search(r'Cyclotron</a>\s*<span class="availability-chip">Early access</span>', page)
+    icon = r"(?:<svg[^>]*>.*?</svg>)?"   # a link that leaves the site ends with the external-link icon
+    assert re.search(rf'<a href="https://p.apyr.us">Papyrus{icon}</a>\s*<span class="availability-chip">Early access</span>', page, re.S)
+    assert re.search(rf'<a href="https://primus.anth.us">Primus{icon}</a>\s*<span class="availability-chip">Early access</span>', page, re.S)
+    assert re.search(rf'Cyclotron{icon}</a>\s*<span class="availability-chip">Early access</span>', page, re.S)
 
 
 def test_the_home_and_platform_pages_label_the_solution_cards():
