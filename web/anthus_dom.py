@@ -607,6 +607,7 @@ CLASS_MAP = {
     # The external-link icon and its spoken note keep their names: Papyrus's css/papyrus-links.css styles them on every page.
     "papyrus-external-icon": "papyrus-external-icon",
     "papyrus-external-note": "papyrus-external-note",
+    "papyrus-external-tail": "papyrus-external-tail",
 }
 
 #: Prefixes dropped when a class token is not in CLASS_MAP.
@@ -684,7 +685,7 @@ CONSENT_BANNER_CLASSES = frozenset({"papyrus-consent", "papyrus-consent-actions"
 
 
 #: The external-link icon and its spoken note: Papyrus draws every link that leaves the site with them and ships their style (`css/papyrus-links.css`, linked on every page).
-EXTERNAL_LINK_CLASSES = frozenset({"papyrus-external-icon", "papyrus-external-note", "home-page-icon"})
+EXTERNAL_LINK_CLASSES = frozenset({"papyrus-external-icon", "papyrus-external-note", "papyrus-external-tail", "home-page-icon"})
 
 
 def assert_no_markus_classes(html_text: str, where: str) -> None:

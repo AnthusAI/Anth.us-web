@@ -52,6 +52,7 @@ class NumberedCitations(unittest.TestCase):
         )
         projection = support.project_directory(support.corpus_with({"articles/cited.md": body}))
         cls.html = projection.page("/articles/cited/")
+        cls.raw = projection.raw_page("/articles/cited/")
 
     def test_a_marker_is_the_number_linked_to_the_references_entry(self):
         self.assertIn('<span class="citation"><a href="#citation-1">1</a></span><span class="citation"><a href="#citation-2">2</a></span>', self.html)
@@ -67,6 +68,9 @@ class NumberedCitations(unittest.TestCase):
         self.assertIn("(opens in a new tab)", link)
         self.assertIn('<span class="papyrus-external-note">', link)   # the class that hides the note from sight survives the article's class map
         self.assertIn('class="papyrus-external-icon"', link)
+
+    def test_the_icon_stays_with_the_last_character_of_the_address(self):
+        self.assertRegex(self.raw, r'https://example\.org/note<span class="papyrus-external-tail">s<span class="papyrus-external-note"> \(opens in a new tab\)</span><svg')
 
     def test_a_citation_with_no_address_is_plain_text_without_an_icon(self):
         entry = re.search(r'<li id="citation-2">(.*?)</li>', self.html).group(1)
