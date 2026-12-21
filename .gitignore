@@ -81,6 +81,9 @@ next-env.d.ts
 /app/api/reader/submit/route.ts
 /app/api/reader/vote/route.ts
 /app/api/revalidate/route.ts
+/app/api/story-preview-link/\[id\]/\[version\]/route.ts
+/app/api/story-preview-render/\[id\]/\[version\]/route.ts
+/app/api/story-preview/\[id\]/\[version\]/route.ts
 /app/archive/page.tsx
 /app/articles/\[slug\]/page.tsx
 /app/cli/approve/route.ts
