@@ -3,11 +3,7 @@
  * Anth.us site stylesheet: "Arcade, corporate".
  *
  * HAND-WRITTEN. This file is the source of truth for the site's look; edit it
- * directly. It implements web/DESIGN.md sections 1-5. The build concatenates it
- * with web/css/arcade-pictograms.css (the pictogram sprites) into the one
- * stylesheet served as /css/site-theme.css (see web/site_css.py).
- *
- * The old generated sheet (anthus-theme.css, Gatsby parity) is no longer shipped.
+ * directly. It implements web/DESIGN.md sections 1-5.
  */
 
 /* ------------------------------------------------------------------ tokens */

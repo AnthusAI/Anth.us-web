@@ -31,8 +31,8 @@ export default defineSite({
       staticDir: "web",
       edgeDistributionArn: "arn:aws:cloudfront::712236451410:distribution/E3UMOOJRMY7FK7",
       // No purge on publish: CloudFront bills every invalidated path after the first 1,000 a month and the newsroom board alone purged about 80 times a day.
-      // Pages are eventually consistent instead: the edge keeps one for an hour. (Ryan, 2026-11-07.)
-      cache: { invalidation: "off", htmlSMaxAgeSeconds: 3600 },
+      // Pages are eventually consistent instead: the edge keeps one for five minutes, as on Machines on Machines. (Ryan, 2026-12-23.)
+      cache: { invalidation: "off", htmlSMaxAgeSeconds: 300 },
       reprojectOnDeploy: true,
     },
     stagingBuild: { enabled: true },

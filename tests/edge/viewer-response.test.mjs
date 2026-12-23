@@ -28,15 +28,15 @@ test("the deployed viewer-response function is the standard Papyrus one, byte fo
 });
 
 test("a browser is shown a Markdown twin as text, an agent gets Markdown", () => {
-  const stored = { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=3600" };
+  const stored = { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=300" };
   assert.equal(respond(200, stored, "text/html,application/xhtml+xml,*/*;q=0.8").headers["content-type"].value, "text/plain; charset=utf-8");
   assert.equal(respond(200, stored, "text/markdown").headers["content-type"].value, "text/markdown; charset=utf-8");
   assert.equal(respond(200, stored).headers["content-type"].value, "text/markdown; charset=utf-8");
 });
 
 test("every other response keeps the type and cache-control the projection stored", () => {
-  const html = respond(200, { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=3600" }, "text/html");
+  const html = respond(200, { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=300" }, "text/html");
   assert.equal(html.headers["content-type"].value, "text/html; charset=utf-8");
-  assert.equal(html.headers["cache-control"].value, "public, max-age=0, s-maxage=3600");
+  assert.equal(html.headers["cache-control"].value, "public, max-age=0, s-maxage=300");
   assert.equal(respond(200, { "content-type": "application/xml" }).headers["content-type"].value, "application/xml");
 });
