@@ -12,6 +12,7 @@
   "sourceDate",
   "arrivedAt",
   "decidedAt",
+  "stars",
   "confidence",
   "predictedAcceptProbability",
   "summary",
