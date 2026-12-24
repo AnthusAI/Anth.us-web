@@ -44,6 +44,16 @@ class ForwardingPages(unittest.TestCase):
             if segments[0] in {"articles", "platform"} and len(segments) > 1:  # a Story's own address is its 8-hex id
                 self.assertNotRegex(segments[1], r"^[0-9a-f]{8}$", relative)
 
+    def test_the_old_blog_listing_and_tag_addresses_resolve_by_pattern_at_the_edge(self):
+        """The edge answers only pattern rules (first match wins), so these old addresses must be reachable by them."""
+        for source, target in (("/blog/", "/articles/"), ("/blog/index.html", "/articles/"), ("/blog/page/1/", "/articles/"),
+                               ("/blog/page/1/index.html", "/articles/"), ("/blog/page/2/", "/articles/page/2/"),
+                               ("/blog/solutions/", "/tags/solutions/"), ("/blog/research/index.html", "/tags/research/"),
+                               ("/blog/reading/", "/tags/reading/"), ("/blog/posts/", "/tags/posts/"),
+                               ("/blog/plain-article/", "/articles/plain-article/"),
+                               ("/posts/3/", "/posts/page/3/"), ("/posts/1/", "/posts/")):
+            self.assertEqual(forwarding.resolve(self.patterns, source), target, source)
+
 
 if __name__ == "__main__":
     unittest.main()

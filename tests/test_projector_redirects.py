@@ -49,27 +49,6 @@ class ProjectedRedirects(unittest.TestCase):
         legacy = json.loads((WEB / "legacy-redirect-rules.json").read_text(encoding="utf-8"))
         self.assertEqual(legacy[-1], rule("/<*>", "/404.html", "404-200"))
 
-    def test_the_old_blog_listing_and_tag_addresses_resolve_by_pattern_at_the_edge(self):
-        """The edge answers only pattern rules (first match wins), so these old addresses must be reachable by them."""
-        patterns = json.loads((WEB / "projection.json").read_text(encoding="utf-8"))["redirects"]["patterns"]
-
-        def resolve(uri):
-            for entry in patterns:
-                found = re.match(entry["pattern"], uri)
-                if found:
-                    target = entry["to"]
-                    for number, group in enumerate(found.groups(), 1):
-                        target = target.replace(f"${number}", group or "")
-                    return target
-            return None
-
-        for source, target in (("/blog/", "/articles/"), ("/blog/index.html", "/articles/"), ("/blog/page/1/", "/articles/"),
-                               ("/blog/page/1/index.html", "/articles/"), ("/blog/page/2/", "/articles/page/2/"),
-                               ("/blog/solutions/", "/tags/solutions/"), ("/blog/research/index.html", "/tags/research/"),
-                               ("/blog/reading/", "/tags/reading/"), ("/blog/posts/", "/tags/posts/"),
-                               ("/blog/plain-article/", "/articles/plain-article/")):
-            self.assertEqual(resolve(source), target, source)
-
 
 class CommittedStaticFiles(unittest.TestCase):
     @classmethod
