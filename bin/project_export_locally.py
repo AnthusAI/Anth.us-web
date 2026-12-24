@@ -71,7 +71,7 @@ def publish_export(client, export_directory):
         )
         save_item(client, fields, actor=ACTOR, now=NOW)
         item = client.get_record("Item", fields.id)
-        row, _media = project_item_to_published(item, [], published_at=NOW, version_number=1)
+        row, _media = project_item_to_published(item, [], published_at=NOW, version_number=1, version_published_at=NOW, version_published_by=ACTOR)
         client.upsert("PublishedItem", row)
         client.update_record("Item", {"id": fields.id, "status": "published", "versionNumber": 1})
 
@@ -89,11 +89,10 @@ def main():
         source=PublishedContentSource(client),
         projector=MarkusSiteProjector.from_static_directory(REPOSITORY / "web", renditions=S3RenditionStore(os.environ["PAPYRUS_SITE_BUCKET"])),
         writer=LocalDirectoryWriter(arguments.out_directory),
-        redirect_store=redirects,
         keep_state=False,
     )
     report = project_all(context)
-    print(f"written {len(report.written)} redirects {report.redirects_written} errors {report.errors}")
+    print(f"written {len(report.written)} errors {report.errors}")
     if arguments.redirects_json:
         arguments.redirects_json.write_text(json.dumps(redirects.mapping, indent=1, sort_keys=True), encoding="utf-8")
     return 0 if report.ok else 1

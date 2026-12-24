@@ -278,13 +278,8 @@ published**: it is served at its id address (`/articles/<id>/<slug>/`) with a DR
 index pages lists it from `papyrus-drafts.json`. The engine writes both; the site has no code for them and `web/projection.json`
 sets no `urls.draftIndex`, so the list is on. Get a draft's link with `papyrus stories preview link STORY`. Never publish to look.
 
-The site's own `state: draft` feature is still here and is **not** covered by that: it is for Stories that **are published**
-and carry `state: draft` in their front matter (15 imported from the Gatsby site; the live `/articles/` and `/research/`
-review sections list them). `listings.draft` in `web/projection.json` makes the engine serve them `noindex` and leave them out
-of every listing; `collections[].drafts` hands them to `web/listings.py`, which draws the hidden `.drafts-review` section
-(`cards._drafts_section`) that `assets/drafts.js` reveals on `?drafts`. Remove that code only after no published Story has
-`state: draft`: each one is either published properly (clear `state`) or unpublished (the engine then previews it at the same
-address). Dropping the code first would not move those pages, but would remove them from the `?drafts` review view.
+The site's own `state: draft` feature (a published Story marked draft in its front matter, hidden and noindexed, with a `?drafts` review section) was removed once the last of those
+Stories was published properly or unpublished (PPY-5815c8). A Story that should not be public is unpublished, never published with a state mark.
 
 ## Parity gate for site changes
 

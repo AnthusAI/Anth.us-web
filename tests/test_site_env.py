@@ -76,11 +76,10 @@ class ProjectedOutput(unittest.TestCase):
         self.assertIn('<link rel="alternate" type="application/rss+xml" title="Anthus" href="/feed.xml">', head)  # feeds are advertised
         self.assertIn('<link rel="alternate" type="application/atom+xml" title="Anthus" href="/atom.xml">', head)
         self.assertIn("googletagmanager.com/gtag/js?id=G-31SC26SDGX", head)  # analytics is on in production
-        self.assertIn("noindex, nofollow", self.head(self.production.page("/articles/draft-article/")))  # a draft page
         self.assertNotIn("noindex", self.head(self.production.page("/articles/plain-article/")))
 
     def test_guarded_head_is_noindex_on_its_own_origin_with_no_analytics(self):
-        for path in ("/about/", "/articles/plain-article/", "/articles/draft-article/", "/"):
+        for path in ("/about/", "/articles/plain-article/", "/"):
             head = self.head(self.guarded.page(path))
             self.assertIn('<meta name="robots" content="noindex, nofollow">', head, path)
             self.assertIn(f'href="{STAGING}{self.guarded.address(path)}"', head, path)
@@ -96,7 +95,6 @@ class ProjectedOutput(unittest.TestCase):
         self.assertIn('"publisher":{"@type":"Organization","name":"Anthus AI Solutions"}', head)
         self.assertIn('"author":[{"@type":"Person","name":"Ryan Porter"}]', head)
         self.assertIn('<meta property="article:published_time" content="2023-10-01">', head)
-        self.assertNotIn("ld+json", self.head(self.production.page("/articles/draft-article/")))  # a draft is no article for search
 
     def test_site_files(self):
         self.assertEqual(

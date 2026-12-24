@@ -21,7 +21,6 @@ def titles(html):
 
 INTEGRATION = support.article_text("Salesforce Hook", date="2024-05-01", tags=("solutions", "integrations"), extra="authors:\n  - author: '<a href=\"/ryan\">Ryan Porter</a>'\n")
 ENGAGED_INTEGRATION = support.article_text("Marketing Sync", date="2024-06-01", tags=("solutions", "engagement", "integrations"))
-DRAFT_ENGAGEMENT = support.article_text("Draft Engagement", date="2024-07-01", tags=("solutions", "engagement"), state="draft")
 
 
 class SolutionLists(unittest.TestCase):
@@ -31,7 +30,7 @@ class SolutionLists(unittest.TestCase):
 
     def test_engagements_are_the_published_solutions_tagged_engagement(self):
         engagements = section(self.projection.page("/ai-solutions/"), "Client work with a business outcome")
-        self.assertEqual(sorted(titles(engagements)), ["Call Criteria", "Venue Driver"])  # not the folded items, no draft, no featured-only item
+        self.assertEqual(sorted(titles(engagements)), ["Call Criteria", "Venue Driver"])  # not the folded items, no featured-only item
 
     def test_the_portfolio_splits_featured_work_from_the_rest_and_keeps_integrations_apart(self):
         ryan = self.projection.page("/ryan/")
@@ -58,7 +57,6 @@ class SolutionListsWithIntegrations(unittest.TestCase):
         extra = {
             "articles/salesforce-hook.md": INTEGRATION,
             "articles/marketing-sync.md": ENGAGED_INTEGRATION,
-            "articles/draft-engagement.md": DRAFT_ENGAGEMENT,
         }
         cls.projection = support.project_directory(support.corpus_with(extra))
 
@@ -72,15 +70,10 @@ class SolutionListsWithIntegrations(unittest.TestCase):
         engagements = section(self.projection.page("/ai-solutions/"), "Client work with a business outcome")
         self.assertEqual(sorted(titles(engagements)), ["Call Criteria", "Venue Driver"])
 
-    def test_integrations_stay_out_of_further_reading_and_a_draft_out_of_every_list(self):
-        for path in ("/ai-solutions/", "/ryan/", "/"):
-            html = self.projection.page(path)
-            self.assertNotIn("Draft Engagement", html, path)
+    def test_integrations_stay_out_of_further_reading(self):
         reading = section(self.projection.page("/ai-solutions/"), "Projects and articles")
         self.assertNotIn("Salesforce Hook", reading)
         self.assertNotIn("Marketing Sync", reading)
-        self.assertIn("Draft Engagement", self.projection.page("/articles/draft-engagement/"))  # served, noindexed
-        self.assertIn("noindex", self.projection.page("/articles/draft-engagement/"))
 
 
 if __name__ == "__main__":

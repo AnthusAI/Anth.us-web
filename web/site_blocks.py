@@ -96,7 +96,7 @@ def further_reading(page) -> str:
     """The six newest projects and featured articles: the solutions that are neither engagements nor integrations,
     the published articles tagged ``project``, and the published articles tagged ``featured``."""
     blog = support.collections(page.site).blog
-    solutions = [n for n in blog if "solutions" in n.tags and not n.draft]
+    solutions = [n for n in blog if "solutions" in n.tags]
     projects = {n.slug: n for n in solutions if "engagement" not in n.tags and "integrations" not in n.tags}
     projects.update({n.slug: n for n in blog if n.published and "project" in n.tags})
     featured = {

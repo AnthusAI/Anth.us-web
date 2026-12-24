@@ -118,7 +118,7 @@ def _mark_outside_links_in_article(html: str, page) -> str:
 
 def finish(html: str, page) -> str:
     mapping = links.url_map(page.site)
-    mapping.use_entries([*page.entries, *(page.listing.drafts if page.listing else ())])
+    mapping.use_entries(page.entries)
     html = mapping.rewrite(html, base_dir=support.page_directory(page.path))
     if page.kind == "item":
         html = _mark_outside_links_in_article(html, page)
