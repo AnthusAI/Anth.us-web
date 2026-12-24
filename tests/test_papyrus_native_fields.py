@@ -43,9 +43,8 @@ def native(**front):
 
 
 class NativeNode(unittest.TestCase):
-    def test_a_story_with_no_state_is_published_not_a_draft(self):
+    def test_a_story_with_no_state_is_published(self):
         self.assertTrue(native().published)
-        self.assertFalse(native().draft)
 
     def test_the_heading_never_draws_a_draft_marker(self):
         self.assertNotIn("DRAFT", anthus_dom.article_heading(native()).html())

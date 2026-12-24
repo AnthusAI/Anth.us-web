@@ -57,8 +57,7 @@ def collection(page) -> str:
         + nav
         + "</div></section>"
     )
-    drafts = _nodes(page, view.drafts)
-    return BARE + hero + body + (cards._drafts_section(drafts, images) if view.page == 1 else "")
+    return BARE + hero + body
 
 
 def merged_tags(page) -> dict[str, tuple[str, list]]:

@@ -135,12 +135,6 @@
       ]
     },
     "tagPageSize": 0,
-    "draft": {
-      "field": "state",
-      "values": [
-        "draft"
-      ]
-    },
     "pageSuffix": ", page {page}",
     "tagTitle": "Articles tagged with: {tag}"
   },
@@ -179,7 +173,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "sitemapPages": true,
       "description": "Long-form articles from Anthus on decision models, agent systems, classifiers in production, and the economics of AI-built software."
     },
@@ -200,7 +193,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "sitemapPages": true,
       "description": "Short posts from Anthus on what shipped, what we read, and what changed in AI this week."
     },
@@ -221,7 +213,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "pageSize": 1000,
       "featuredCount": 0,
       "description": "Papers and books behind the work at Anthus, one short note each on what they say and what we checked."
@@ -243,7 +234,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "pageSize": 1000,
       "featuredCount": 0,
       "description": "Experiments on how Jev, Laya and other decision models actually behave in production: bias, calibration, fine-tuning and distillation, with the method and the measurements."
@@ -252,8 +242,7 @@
   "chrome": {
     "scripts": [
       "assets/site-nav.js",
-      "assets/px-live.js",
-      "assets/drafts.js"
+      "assets/px-live.js"
     ],
     "lang": "en",
     "body_class": "",
