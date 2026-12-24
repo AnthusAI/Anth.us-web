@@ -13,6 +13,10 @@ Gherkin (observable behaviour; the executable checks are below):
       | python -m papyrus.site_build sync-schedules --brand anth-us |
       | python -m papyrus.site_build write-listeners              |
 
+  Scenario: The build updates the edge stack with the redirect rules of web/projection.json
+    Then "amplify.yml" renders the edge template and runs bin/deploy_edge.py right after the backend deploy
+    And the stack keeps the parameters it already has, and the build log shows the change set, or "no changes"
+
   Scenario: The build installs the Papyrus CLI at the version the site pins
     Then the CLI version in "amplify.yml" equals "papyrusVersion" in "infra/site.json"
 """
@@ -44,6 +48,26 @@ class BuildSpecTest(unittest.TestCase):
             following = [index for index, line in enumerate(lines) if index > position and wanted in line]
             self.assertTrue(following, f"no command containing {wanted!r} after position {position}")
             position = following[0]
+
+    def test_the_edge_stack_is_updated_from_the_rendered_template(self):
+        lines = [line.strip()[2:] for line in self.spec.splitlines() if line.strip().startswith("- ")]
+        deploy = next(index for index, line in enumerate(lines) if line.startswith("npx papyrus-infra backend-deploy"))
+        self.assertTrue(lines[deploy + 1].startswith("python3 bin/render_edge_template.py"))
+        self.assertTrue(lines[deploy + 2].startswith("python3 bin/deploy_edge.py"))
+
+    def test_the_edge_deploy_reuses_the_stacks_parameters(self):
+        import sys
+
+        sys.path.insert(0, str(REPOSITORY / "bin"))
+        import deploy_edge
+
+        existing = {name: f"value-of-{name}" for name in deploy_edge.PARAMETERS}
+        arguments = deploy_edge.command(Path("edge.yaml"), existing)
+        self.assertEqual(arguments[:8], ["npx", "papyrus-infra", "deploy-edge", "--stack", "papyrus-edge-anth-us", "--template", "edge.yaml", "--parameter"])
+        for name in deploy_edge.PARAMETERS:
+            self.assertIn(f"{name}=value-of-{name}", arguments)
+        with self.assertRaises(SystemExit):
+            deploy_edge.command(Path("edge.yaml"), {})
 
     def test_the_cli_version_is_the_pinned_version(self):
         self.assertIn(f'"papyrus-newsroom[markus]=={self.site["papyrusVersion"]}"', self.spec)
