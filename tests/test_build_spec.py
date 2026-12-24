@@ -59,7 +59,7 @@ class BuildSpecTest(unittest.TestCase):
         self.assertTrue(lines[deploy + 1].startswith("python3 bin/render_edge_template.py"))
         self.assertTrue(lines[deploy + 2].startswith("python3 bin/deploy_edge.py"))
 
-    def test_the_edge_deploy_reuses_the_stacks_parameters(self):
+    def test_the_edge_deploy_keeps_the_stacks_parameters(self):
         import sys
 
         sys.path.insert(0, str(REPOSITORY / "bin"))
@@ -67,9 +67,7 @@ class BuildSpecTest(unittest.TestCase):
 
         existing = {name: f"value-of-{name}" for name in deploy_edge.PARAMETERS}
         arguments = deploy_edge.command(Path("edge.yaml"), existing)
-        self.assertEqual(arguments[:8], ["npx", "papyrus-infra", "deploy-edge", "--stack", "papyrus-edge-anth-us", "--template", "edge.yaml", "--parameter"])
-        for name in deploy_edge.PARAMETERS:
-            self.assertIn(f"{name}=value-of-{name}", arguments)
+        self.assertEqual(arguments, ["npx", "papyrus-infra", "deploy-edge", "--stack", "papyrus-edge-anth-us", "--template", "edge.yaml"])
         with self.assertRaises(SystemExit):
             deploy_edge.command(Path("edge.yaml"), {})
 
