@@ -1,4 +1,17 @@
-"""`state: draft` articles: served, noindexed, left out of listings, tag pages and the sitemap, shown only via ?drafts."""
+"""`state: draft` articles: served, noindexed, left out of listings, tag pages and the sitemap, shown only via ?drafts.
+
+These are the site's legacy drafts: Stories that are published but carry `state: draft` (imported from the Gatsby site). The engine's
+draft previews (Papyrus docs/draft-previews.md) cover Stories that are not published, so they do not replace this; PPY-5815c8.
+
+Gherkin (the executable check of PPY-5815c8):
+  Scenario: A published Story marked `state: draft` stays served, noindexed and reviewable beside the engine's drafts list
+    Given a published article whose front matter says `state: draft`
+    When the site is projected
+    Then its page is served at its id address, noindex, and is in no listing, tag page, sitemap or search index
+    And the articles index lists it only in the hidden review section, which assets/drafts.js shows on ?drafts
+    And the index page also carries the engine's ?drafts script, which reads papyrus-drafts.json only when the address has ?drafts
+    And papyrus-drafts.json does not list it (it is published; the file lists unpublished Stories)
+"""
 import json
 import unittest
 from pathlib import Path
@@ -72,6 +85,15 @@ class ProjectedDrafts(unittest.TestCase):
     def test_the_drafts_script_ships_and_loads_on_every_page(self):
         self.assertIn("assets/drafts.js", self.production.files)
         self.assertIn("/assets/drafts.js?v=", self.production.page("/articles/"))
+
+    def test_the_engines_draft_index_ships_beside_the_legacy_section(self):
+        page = self.production.page("/articles/")
+        self.assertIn('data-manifest="/papyrus-drafts.json"', page)  # the engine's ?drafts script: unpublished Stories
+        self.assertIn('<section class="drafts-review" hidden>', page)  # the legacy section: published Stories marked state: draft
+        self.assertNotIn("papyrus-drafts", self.production.page("/ryan/"))  # only index pages read the file
+        listed = json.loads(self.production.text("papyrus-drafts.json"))
+        self.assertEqual(listed, {"drafts": []})  # the legacy draft is published, so the engine does not list it
+        self.assertNotIn("draft-article", self.production.text("papyrus-drafts.json"))
 
     def test_the_research_index_lists_drafts_only_in_the_hidden_section(self):
         page = self.production.page("/research/")

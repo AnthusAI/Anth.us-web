@@ -271,6 +271,21 @@ should set `PAPYRUS_SITE_PUBLIC_URL=https://<review-host>` and `PAPYRUS_SITE_ENV
 `/sitemap-index.xml` and `/sitemap-0.xml`; there is no `/sitemap.xml`. The CMS `staging` branch previews drafts through the
 same projector (`cms.stagingPreview` in `infra/site.json`).
 
+## Drafts: two mechanisms (PPY-5815c8)
+
+Papyrus's [draft previews](https://github.com/AnthusAI/Papyrus/blob/main/docs/draft-previews.md) cover a Story that is **not
+published**: it is served at its id address (`/articles/<id>/<slug>/`) with a DRAFT overlay and `noindex`, and `?drafts` on the
+index pages lists it from `papyrus-drafts.json`. The engine writes both; the site has no code for them and `web/projection.json`
+sets no `urls.draftIndex`, so the list is on. Get a draft's link with `papyrus stories preview link STORY`. Never publish to look.
+
+The site's own `state: draft` feature is still here and is **not** covered by that: it is for Stories that **are published**
+and carry `state: draft` in their front matter (15 imported from the Gatsby site; the live `/articles/` and `/research/`
+review sections list them). `listings.draft` in `web/projection.json` makes the engine serve them `noindex` and leave them out
+of every listing; `collections[].drafts` hands them to `web/listings.py`, which draws the hidden `.drafts-review` section
+(`cards._drafts_section`) that `assets/drafts.js` reveals on `?drafts`. Remove that code only after no published Story has
+`state: draft`: each one is either published properly (clear `state`) or unpublished (the engine then previews it at the same
+address). Dropping the code first would not move those pages, but would remove them from the `?drafts` review view.
+
 ## Parity gate for site changes
 
 A change to how the site is rendered or served is gated on every published URL before and after, not on spot checks.

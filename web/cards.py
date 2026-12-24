@@ -169,7 +169,10 @@ def _text_card(
 
 
 def _drafts_section(drafts: list[ContentNode] | None, images: ImageIndex | None) -> str:
-    """Hidden review section: shown only by `drafts.js` when the URL has `?drafts`. No UI links to it."""
+    """Hidden review section: shown only by `drafts.js` when the URL has `?drafts`. No UI links to it.
+
+    Lists published Stories whose front matter says `state: draft`. Unpublished Stories are the engine's draft previews, not this (PPY-5815c8).
+    """
     if not drafts:
         return ""
     cards = "".join(_text_card(n, images, code=False, draft=True) for n in drafts)
