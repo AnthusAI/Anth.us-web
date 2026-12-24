@@ -155,7 +155,7 @@ class NavigationLink(unittest.TestCase):
 
     def test_every_html_page_links_to_the_newsroom_in_its_menu(self):
         projection = support.project_fixture()
-        for key in sorted(projection.files):
+        for key in sorted(projection.pages()):
             if key.endswith(".html") and key != "404.html":
                 self.assertRegex(projection.text(key), NAV_ITEM, key)
 
