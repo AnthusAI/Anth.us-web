@@ -45,7 +45,7 @@ def empty_corpus() -> Path:
 
 
 def html_files(projection):
-    return {key for key in projection.files if key.endswith(".html")}
+    return {key for key in projection.pages() if key.endswith(".html")}
 
 
 class FixedPageSet(unittest.TestCase):
@@ -99,7 +99,7 @@ class FixedPageSet(unittest.TestCase):
         self.assertEqual(support.project_directory(empty_corpus()).files, self.empty.files)
 
     def test_no_articles_register_no_article_metadata(self):
-        self.assertFalse([key for key in self.empty.files if key.startswith("articles/")])
+        self.assertFalse([key for key in self.empty.pages() if key.startswith("articles/")])
         self.assertEqual(json.loads(self.empty.text("_data/latest.json")), [])
         self.assertNotIn("application/ld+json", self.empty.page("/about/"))
         self.assertNotIn("<loc>https://anth.us/articles/", self.empty.text("sitemap-0.xml"))
