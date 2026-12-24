@@ -17,6 +17,10 @@ Gherkin (observable behaviour; the executable checks are below):
     Then "amplify.yml" renders the edge template and runs bin/deploy_edge.py right after the backend deploy
     And the stack keeps the parameters it already has, and the build log shows the change set, or "no changes"
 
+  Scenario: A change set that would replace or remove a resource is left alone
+    Given a preview change set that replaces the distribution or removes a function
+    Then the stack is not updated, the build prints a warning with the changes, and the site deploy goes on
+
   Scenario: The build installs the Papyrus CLI at the version the site pins
     Then the CLI version in "amplify.yml" equals "papyrusVersion" in "infra/site.json"
 """
@@ -68,6 +72,18 @@ class BuildSpecTest(unittest.TestCase):
             self.assertIn(f"{name}=value-of-{name}", arguments)
         with self.assertRaises(SystemExit):
             deploy_edge.command(Path("edge.yaml"), {})
+
+    def test_a_change_set_that_replaces_or_removes_is_not_run(self):
+        import sys
+
+        sys.path.insert(0, str(REPOSITORY / "bin"))
+        import deploy_edge
+
+        modify = {"ResourceChange": {"Action": "Modify", "LogicalResourceId": "ViewerRequestFunction", "Replacement": "False"}}
+        replace = {"ResourceChange": {"Action": "Modify", "LogicalResourceId": "Distribution", "Replacement": "True"}}
+        remove = {"ResourceChange": {"Action": "Remove", "LogicalResourceId": "ViewerResponseFunction"}}
+        self.assertEqual(deploy_edge.risky_changes([modify]), [])
+        self.assertEqual(len(deploy_edge.risky_changes([modify, replace, remove])), 2)
 
     def test_the_cli_version_is_the_pinned_version(self):
         self.assertIn(f'"papyrus-newsroom[markus]=={self.site["papyrusVersion"]}"', self.spec)
