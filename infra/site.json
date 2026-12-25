@@ -13,7 +13,7 @@
     "mode": "managed",
     "sendingDomain": "mail.anth.us"
   },
-  "papyrusVersion": "6.56.0",
+  "papyrusVersion": "6.57.0",
   "cms": {
     "siteOrigin": "https://newsroom.anth.us",
     "staging": true,
@@ -36,7 +36,8 @@
     "cliRemoteLogin": true,
     "mcp": {
       "enabled": true,
-      "renewableStaff": true
+      "renewableStaff": true,
+      "referenceSingleTenant": true
     }
   },
   "github": {
