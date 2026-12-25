@@ -31,9 +31,7 @@ def command(template, existing):
     if missing:
         raise SystemExit(f"the stack {STACK} has no parameter {', '.join(missing)}")
     arguments = ["npx", "papyrus-infra", "deploy-edge", "--stack", STACK, "--template", str(template)]
-    for name in PARAMETERS:
-        arguments += ["--parameter", f"{name}={existing[name]}"]
-    return arguments
+    return arguments   # no --parameter: deploy-edge keeps the stack's own value (UsePreviousValue) for each one, which also keeps a comma list such as Aliases whole
 
 
 def risky_changes(changes):
@@ -52,7 +50,7 @@ def preview(template, existing, run=subprocess.run):
     base = ["aws", "cloudformation"]
     arguments = ["--stack-name", STACK, "--change-set-name", name]
     run(base + ["create-change-set", *arguments, "--change-set-type", "UPDATE", "--template-body", f"file://{template}", "--capabilities", "CAPABILITY_NAMED_IAM",
-                "--parameters", *[f"ParameterKey={key},ParameterValue={existing[key]}" for key in PARAMETERS]], check=True, capture_output=True, text=True)
+                "--parameters", json.dumps([{"ParameterKey": key, "ParameterValue": existing[key]} for key in PARAMETERS])], check=True, capture_output=True, text=True)
     try:
         run(base + ["wait", "change-set-create-complete", *arguments], capture_output=True, text=True)
         described = json.loads(run(base + ["describe-change-set", *arguments, "--output", "json"], check=True, capture_output=True, text=True).stdout)
@@ -64,7 +62,12 @@ def preview(template, existing, run=subprocess.run):
 def main():
     template = Path(sys.argv[1]) if len(sys.argv) > 1 else REPOSITORY / ".edge-template.yaml"
     existing = stack_parameters()
-    status, reason, changes = preview(template.resolve(), existing)
+    try:
+        status, reason, changes = preview(template.resolve(), existing)
+    except subprocess.CalledProcessError as error:
+        print(f"deploy_edge: WARNING: the edge stack {STACK} was NOT updated, because its change set could not be previewed: {(error.stderr or error).__str__().strip()}. "
+              "The site deploy goes on.")
+        return 0
     if status == "FAILED":
         print(f"deploy_edge: the template makes no changes to {STACK} ({reason}); nothing to do")
         return 0
