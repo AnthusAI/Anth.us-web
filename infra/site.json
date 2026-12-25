@@ -36,7 +36,8 @@
     "cliRemoteLogin": true,
     "mcp": {
       "enabled": true,
-      "renewableStaff": true
+      "renewableStaff": true,
+      "referenceSingleTenant": true
     }
   },
   "github": {

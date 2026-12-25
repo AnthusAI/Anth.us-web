@@ -23,6 +23,10 @@ Gherkin (observable behaviour; the executable checks are below):
 
   Scenario: The build installs the Papyrus CLI at the version the site pins
     Then the CLI version in "amplify.yml" equals "papyrusVersion" in "infra/site.json"
+
+  Scenario: The hosted connector treats the site's References as one publication's
+    Given the site serves one publication: every Reference shares one corpus and no tenant rows exist
+    Then "cms.mcp.referenceSingleTenant" is true in "infra/site.json", so the connector can approve, reject and rate References
 """
 
 from __future__ import annotations
@@ -85,6 +89,9 @@ class BuildSpecTest(unittest.TestCase):
 
     def test_the_cli_version_is_the_pinned_version(self):
         self.assertIn(f'"papyrus-newsroom[markus]=={self.site["papyrusVersion"]}"', self.spec)
+
+    def test_the_connector_treats_references_as_one_publication(self):
+        self.assertIs(self.site["cms"]["mcp"]["referenceSingleTenant"], True)
 
     def test_the_owning_app_guard_runs_first(self):
         commands = [line.strip()[2:] for line in self.spec.splitlines() if line.strip().startswith("- ")]
