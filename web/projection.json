@@ -51,6 +51,26 @@
   "redirects": {
     "patterns": [
       {
+        "pattern": "^/blog/(?:index\\.html)?$",
+        "to": "/articles/"
+      },
+      {
+        "pattern": "^/blog/page/1/(?:index\\.html)?$",
+        "to": "/articles/"
+      },
+      {
+        "pattern": "^/blog/(agents|agile|ai|ai-coding|alignment|architecture|articles|aws|bdd|client-acquisition|devops|economics|engagement|engineering|experiment|explainer|featured|fine-tuning|how-to|knowledge-management|llms|mathematics|posts|productivity|project|reading|research|rubrics|security|serverless|solutions)/(?:index\\.html)?$",
+        "to": "/tags/$1/"
+      },
+      {
+        "pattern": "^/posts/(?:page/)?1/(?:index\\.html)?$",
+        "to": "/posts/"
+      },
+      {
+        "pattern": "^/posts/([2-5])/(?:index\\.html)?$",
+        "to": "/posts/page/$1/"
+      },
+      {
         "pattern": "^/blog/page/([^/]+)/$",
         "to": "/articles/page/$1/"
       },
@@ -59,11 +79,11 @@
         "to": "/articles/page/$1/"
       },
       {
-        "pattern": "^/blog/([^/]+)/$",
+        "pattern": "^/blog/(?!(?:an-agent-skill-for-not-sounding-like-ai|inspected-by-sticker|jev-useful-decisions|null|pudicus|plexus|plexus-classifier-lab)/)([a-z0-9][a-z0-9-]*)/$",
         "to": "/articles/$1/"
       },
       {
-        "pattern": "^/blog/([^/]+)/index\\.html$",
+        "pattern": "^/blog/(?!(?:an-agent-skill-for-not-sounding-like-ai|inspected-by-sticker|jev-useful-decisions|null|pudicus|plexus|plexus-classifier-lab)/)([a-z0-9][a-z0-9-]*)/index\\.html$",
         "to": "/articles/$1/"
       },
       {
@@ -135,12 +155,6 @@
       ]
     },
     "tagPageSize": 0,
-    "draft": {
-      "field": "state",
-      "values": [
-        "draft"
-      ]
-    },
     "pageSuffix": ", page {page}",
     "tagTitle": "Articles tagged with: {tag}"
   },
@@ -179,7 +193,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "sitemapPages": true,
       "description": "Long-form articles from Anthus on decision models, agent systems, classifiers in production, and the economics of AI-built software."
     },
@@ -200,7 +213,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "sitemapPages": true,
       "description": "Short posts from Anthus on what shipped, what we read, and what changed in AI this week."
     },
@@ -221,7 +233,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "pageSize": 1000,
       "featuredCount": 0,
       "description": "Papers and books behind the work at Anthus, one short note each on what they say and what we checked."
@@ -243,7 +254,6 @@
         ]
       },
       "ties": "slug-asc",
-      "drafts": true,
       "pageSize": 1000,
       "featuredCount": 0,
       "description": "Experiments on how Jev, Laya and other decision models actually behave in production: bias, calibration, fine-tuning and distillation, with the method and the measurements."
@@ -252,8 +262,7 @@
   "chrome": {
     "scripts": [
       "assets/site-nav.js",
-      "assets/px-live.js",
-      "assets/drafts.js"
+      "assets/px-live.js"
     ],
     "lang": "en",
     "body_class": "",

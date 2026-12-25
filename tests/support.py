@@ -27,6 +27,7 @@ WEB = REPOSITORY / "web"
 FIXTURE_CONTENT = Path(__file__).resolve().parent / "fixtures" / "content"
 PRODUCTION = "https://anth.us"
 GUARDED_ORIGIN = "https://staging.example.com"
+FORWARDING_MARKER = b"<!-- anthus-redirect-stub -->"
 
 #: The images the fixture items reference: source path -> (width, height) of the (imaginary) original.
 FIXTURE_IMAGES = {
@@ -151,6 +152,10 @@ class Projection:
 
     def text(self, key: str) -> str:
         return self.files[key].decode("utf-8")
+
+    def pages(self) -> dict:
+        """The projection's files without the one-time forwarding pages of the old addresses (bin/write_forwarding_pages.py)."""
+        return {key: body for key, body in self.files.items() if FORWARDING_MARKER not in body}
 
     def _key(self, path: str) -> str:
         """The page key of a site path. A Story is addressed by id (``/articles/<id>/<slug>/``, stored at ``articles/<id>/index.html``),

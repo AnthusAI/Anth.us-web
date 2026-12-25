@@ -97,7 +97,7 @@ def _short_date(node: ContentNode) -> str:
     return node.date.strftime("%Y-%m-%d") if "T" in raw and node.date.year > 1 else raw
 
 
-def _card_visual(node: ContentNode, images: ImageIndex | None, eager: bool = False, draft: bool = False) -> str:
+def _card_visual(node: ContentNode, images: ImageIndex | None, eager: bool = False) -> str:
     """The 16:10 visual slot of a listing card.
 
     A `pictogram:` front-matter name wins (inline, animated, follows light/dark);
@@ -113,9 +113,8 @@ def _card_visual(node: ContentNode, images: ImageIndex | None, eager: bool = Fal
         dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
         fit = " acard__vis--cover" if size and abs(size[0] / size[1] / 1.6 - 1) <= 0.10 else ""
         load = "eager" if eager else "lazy"
-        decode = "" if draft else ' decoding="async"'  # draft cards are revealed late: decode synchronously
         return (
-            f'<div class="acard__vis{fit}"><img src="{_esc(stored_picture_address(src))}" alt="" loading="{load}"{decode}{dims}></div>'
+            f'<div class="acard__vis{fit}"><img src="{_esc(stored_picture_address(src))}" alt="" loading="{load}" decoding="async"{dims}></div>'
         )
     letter = next((c for c in node.title if c.isalnum()), "A").upper()
     return f'<div class="acard__vis acard__vis--letter" aria-hidden="true"><span>{escape(letter)}</span></div>'
@@ -131,7 +130,6 @@ def _text_card(
     link: bool = True,
     code: bool = True,
     eager: bool = False,
-    draft: bool = False,
 ) -> str:
     """The listing card: visual, mono date + tags, Jersey 25 title, clamped excerpt.
 
@@ -145,12 +143,9 @@ def _text_card(
     else:
         date = _short_date(node)
     meta = f"<time>{escape(date)}</time>" + "".join(f"<span>#{escape(t)}</span>" for t in tags)
-    if draft:
-        meta = '<span class="pill pill--draft">DRAFT</span>' + meta
-    nofollow = ' rel="nofollow"' if draft else ""
     title = (node.blurb_text.strip() or node.title) if headline else node.title
     target = str(node.front_matter.get("external_url") or blog_href(node))
-    heading = f'<h3><a href="{_esc(target)}"{nofollow}>{escape(title)}</a></h3>' if link else f"<h3>{escape(title)}</h3>"
+    heading = f'<h3><a href="{_esc(target)}">{escape(title)}</a></h3>' if link else f"<h3>{escape(title)}</h3>"
     excerpt = "" if headline else f'<p class="acard__ex">{escape(node.blurb_text)}</p>'
     repository = _fm(node, "repository") if code else ""
     extra = ""
@@ -163,24 +158,8 @@ def _text_card(
     foot = '<span class="card__link" aria-hidden="true">Read</span>' if link else ""
     cls = "card--link" if link else "card--static"
     return (
-        f'<li class="card notch acard {cls}">{_card_visual(node, images, eager, draft)}<div class="acard__body">'
+        f'<li class="card notch acard {cls}">{_card_visual(node, images, eager)}<div class="acard__body">'
         f'<p class="acard__meta">{meta}</p>{heading}{excerpt}{extra}{foot}</div></li>'
-    )
-
-
-def _drafts_section(drafts: list[ContentNode] | None, images: ImageIndex | None) -> str:
-    """Hidden review section: shown only by `drafts.js` when the URL has `?drafts`. No UI links to it.
-
-    Lists published Stories whose front matter says `state: draft`. Unpublished Stories are the engine's draft previews, not this (PPY-5815c8).
-    """
-    if not drafts:
-        return ""
-    cards = "".join(_text_card(n, images, code=False, draft=True) for n in drafts)
-    return (
-        '<section class="drafts-review" hidden><div class="container">'
-        '<p class="eyebrow">NOT PUBLISHED</p><h2>Drafts</h2>'
-        "<p>Served but hidden from search engines and from the normal lists.</p>"
-        f'<ul class="grid grid--list">{cards}</ul></div></section>'
     )
 
 
@@ -247,7 +226,7 @@ def render_card(node: ContentNode, images: ImageIndex, variant: str | None, inde
     """One entry as the arcade design draws it. ``variant`` is ``name`` or ``name:option,option=value``.
 
     text   the listing card (visual, date and tags, title, excerpt); options: headline, display_date, month_year_date,
-           link=0, code=0, grid (the first three cards load their image eagerly), draft
+           link=0, code=0, grid (the first three cards load their image eagerly)
     mini   a small image card: image, date, title
     line   a dated link
     chip   the title as a chip
@@ -258,7 +237,7 @@ def render_card(node: ContentNode, images: ImageIndex, variant: str | None, inde
         return _text_card(
             node, images,
             headline=_on(flags, "headline"), display_date=_on(flags, "display_date"), month_year_date=_on(flags, "month_year_date"),
-            link=_on(flags, "link", True), code=_on(flags, "code", True), eager=_on(flags, "grid") and index < 3, draft=_on(flags, "draft"),
+            link=_on(flags, "link", True), code=_on(flags, "code", True), eager=_on(flags, "grid") and index < 3,
         )
     if name == "mini":
         return (
